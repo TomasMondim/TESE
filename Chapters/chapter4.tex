@@ -1,0 +1,45 @@
+\chapter{Project Planning}
+
+\section{Calendar and Iterations}
+
+The development of the platform is structured in multiple iterations, each lasting approximately two months. While internal sprints guide weekly progress and continuous testing, key milestones are defined by the end of each iteration — which always occurs on the Wednesday before the end of the respective month.
+
+The updated timeline for development is as follows:
+
+\begin{itemize}
+    \item \textbf{Iteration 1:} Ends on 22/07/2025 \hfill (Development complete by 15/07/2025)
+    \item \textbf{Iteration 2:} Ends on 15/09/2025 \hfill (Development complete by 08/09/2025)
+    \item \textbf{Iteration 3:} Ends on 30/09/2025 \hfill (Development complete by 23/09/2025)
+    \item \textbf{Stabilization and Final Testing Phase:} October to December 2025
+    \item \textbf{Availability Certificate:} 31/12/2025
+    \item \textbf{Go Live (Onboarding):} January 2026
+    \item \textbf{Go Live (Production):} 01/07/2026
+\end{itemize}
+
+After each iteration concludes — including development and internal validation — the corresponding release is deployed to the \textbf{Integration} and \textbf{Pre-Production} environments. These environments support testing in conjunction with external systems, particularly RDW, which is only available in Pre-Production.
+
+\bigskip
+
+\textbf{Dissertation writing plan.} In parallel with the development, the dissertation is structured to evolve progressively. Each new writing phase begins after the closure of the previous development iteration. For example, following the end of Iteration 1 in mid-July, the corresponding writing period will cover the developments, architectural decisions, and design investigations of that iteration. This alternating rhythm allows time for reflection and ensures that the written work captures both the technical achievements and the underlying motivations of each development stage. The goal is to conclude the full draft of the dissertation by the end of the stabilization phase in December 2025.
+
+\section{Iteration Breakdown}
+
+Each iteration is designed to deliver a set of functional requirements, gradually expanding the platform's capabilities:
+
+\begin{itemize}
+    \item \textbf{Iteration 1} (June–July): Focus on core onboarding flows  registration of vehicles, customer accounts, document uploads, and basic configuration. Common components such as stepper flows and input validation are established.
+
+    \item \textbf{Iteration 2} (August–mid-September): Implementation of features related to payment setup (deposit, top-up), DVO assignment, OBU registration, and real-time validations. Shared components for tables, dialogs, and input variants will be developed for reuse across the platform.
+
+    \item \textbf{Iteration 3} (mid-September): Final set of features and improvements. This includes user profile management, access to transaction and trip history, support request flows, notifications, and additional refinements. Some use cases for this phase are still being defined in detail by the client.
+\end{itemize}
+
+\section{Client Reviews and Quality Assurance}
+
+Although internal sprints conclude with weekly testing and team reviews, formal presentations to the client take place at the end of each iteration. These reviews are used to validate functionality, gather feedback, and refine the roadmap.
+
+Given the modularity of the platform and the extensive reuse of components, changes must be carefully tested across all contexts in which a component is used. Every task is internally validated by developers before handoff, and afterward thoroughly tested by a dedicated QA team. If issues are found, defects are created and tracked through the project board.
+
+Accessibility testing is also performed during development, particularly using tools such as Lighthouse and axe DevTools. Full cross-browser and cross-platform accessibility validation is scheduled during the final testing phase.
+
+Between October and December, the team will focus exclusively on cross-feature testing, accessibility compliance, codebase hardening, and technical debt resolution. This ensures a smooth certification process in December and prepares the platform for production usage in 2026.
