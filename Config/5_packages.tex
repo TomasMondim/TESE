@@ -45,6 +45,53 @@
 \usepackage{makecell}      % Multiline table cells and control vertical and horizontal alignment
 
 \usepackage{tcolorbox}    % pretty print color boxes
+\usepackage{listings}
+\usepackage{xcolor}
+
+% --- Define JavaScript first (some listings installs don't ship JS by default) ---
+\lstdefinelanguage{JavaScript}{
+  sensitive=true,
+  morekeywords={
+    break,case,catch,class,const,continue,debugger,default,delete,do,else,
+    export,extends,finally,for,function,if,import,in,instanceof,let,new,
+    return,super,switch,this,throw,try,typeof,var,void,while,with,yield
+  },
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]'
+}
+
+% --- TypeScript extends JavaScript ---
+\lstdefinelanguage{TypeScript}{
+  language=JavaScript,
+  sensitive=true,
+  morekeywords={
+    as,any,async,await,boolean,declare,enum,from,get,implements,interface,is,
+    keyof,namespace,never,number,object,of,private,protected,public,readonly,
+    require,set,static,string,symbol,type,undefined,union,unknown
+  }
+}
+
+% --- Aliases (so language=typescript also works) ---
+\lstdefinelanguage{typescript}[]{TypeScript}{}
+
+% (Optional) HTML (if you use language=HTML/html)
+\lstdefinelanguage{HTML}[]{XML}{
+  sensitive=true,
+  morecomment=[s]{<!--}{-->},
+  morestring=[b]",
+  morestring=[b]'
+}
+\lstdefinelanguage{html}[]{HTML}{}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
 
 % \usepackage{indentfirst}       % Indent first list after a (sub)section title
 
