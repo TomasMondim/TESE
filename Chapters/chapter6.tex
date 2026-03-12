@@ -1,0 +1,89 @@
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This dissertation documented the implementation of the NedLinq Self-Service Portal from a frontend perspective, describing how the solution evolved through four iterations and how engineering decisions were continuously shaped by operational constraints: high data density, frequent interruptions, multiple user profiles (fleet managers and drivers), and heterogeneous digital literacy. Instead of presenting the portal as a one-shot delivery, I presented it as an evolving product, where each iteration introduced new capabilities while reinforcing architectural stability.
+
+From a technical standpoint, the work resulted in a portal that is not only feature-complete for the targeted scope, but also structured for long-term maintainability. Iteration~1 established the onboarding foundation and the necessary identity and lifecycle integrations (WSO2 configuration, UI alignment, and email templates). Iteration~2 hardened payment execution and introduced the first authenticated operational surfaces, where the portal began to behave as a reliable day-to-day tool rather than a registration flow. Iteration~3 shifted the focus from adding screens to reducing variability, standardising UI through a design system aligned with Atomic Design, and making accessibility and consistency structural properties of the codebase rather than isolated fixes. Iteration~4 consolidated responsiveness and usability refinements, especially for mobile interaction over data-heavy lists, ensuring the portal remained usable under real operational conditions.
+
+A recurring conclusion across the implementation is that \textbf{frontend quality is strongly influenced by where rules and decisions live}. When interaction rules (labels, focus visibility, error wiring, contrast, spacing) live in shared components and tokens, improvements become fast and safe to propagate, and regressions become easier to detect and fix. In the same way, when operational permissions and constraints (e.g., what actions are allowed per contract or asset) are treated as server-authoritative and consumed through explicit APIs, the UI becomes more predictable and less error-prone in complex workflows.
+
+Finally, although this dissertation is centred on frontend implementation, the work reinforced a broader engineering observation: delivering a usable self-service portal is not only a matter of rendering pages, but of designing \textbf{resilient workflows} (payments, recovery paths, bulk operations), \textbf{explainable interfaces} (clear microcopy and consequences), and \textbf{consistent interaction systems} (design tokens and reusable components) that remain stable as the platform evolves.
+
+\section{Process Reflection: Iterative Delivery and Quality Gates}
+\label{sec:conclusion_process}
+
+The portal was developed under a Scrum process with two-week sprints. In practice, this cadence supported two complementary quality loops. First, implementation tasks were validated through tester-led functional verification, ensuring that each increment met the acceptance criteria before being considered complete. Second, at the end of each iteration, an additional validation layer was performed with stakeholders and collaborators from other teams, which helped identify integration issues, usability friction, and edge cases that are not always visible during local development.
+
+From Iteration~2 onward, this validation also included systematic comparison against UX specifications across both desktop and mobile contexts. This had a direct effect on delivery efficiency: defects were identified earlier, fixed within the iteration window, and prevented from accumulating into a late-stage stabilisation crisis. In my perspective, this is a strong indicator that the chosen implementation approach (shared components, token-based styling, server-driven actions, and resilient payment state handling) reduced rework and made fixes easier to propagate across the portal.
+
+\section{Limitations}
+\label{sec:conclusion_limitations}
+
+Despite the maturity achieved by Iteration~4, there are practical limitations worth acknowledging.
+
+First, automated accessibility auditing and design-system standardisation reduce the most common regressions, but they do not replace structured manual accessibility validation on critical flows (keyboard-only navigation, screen reader journeys, and real-world assistive technology usage). Tools such as Silktide and WAVE provide strong coverage for structural issues, but they do not fully validate task completion under assistive constraints~\cite{wcag21,silktide_accessibility,webaim_wave}.
+
+Second, payment workflows remain inherently complex because they depend on external provider behaviour and asynchronous states. While the portal architecture makes these flows resilient (orchestrated execution, explicit transaction semantics, idempotent returns), complexity cannot be fully eliminated; it must be managed through careful UX, clear state feedback, and robust error recovery.
+
+Third, the portal’s current information architecture is aligned with the account model available during implementation. As described next, changes to the underlying account structure will require a major UX and system redesign. The mitigation is not that change becomes “free”, but that the current architecture makes such redesign \textit{feasible} without rewriting the portal from scratch.
+
+\section{Future Work}
+\label{sec:conclusion_future_work}
+
+\subsection{Announced change request: multi-account support and a DVO/vehicle-centred UX}
+\label{sec:conclusion_future_work_multiaccount}
+
+At the time of writing this dissertation, a major change request was announced: evolving the current model (single account per customer, account-level management surface) into a structure where a single customer may operate multiple accounts, each with independent characteristics such as account type (prepaid/postpaid), billing cycle, payment methods, and (for prepaid) top-up amounts. The proposed direction is also explicitly user-centred: end users should interact primarily at the \textbf{contract (DVO) or vehicle level}, while the internal account structure remains mostly hidden and managed behind the scenes.
+
+This change request impacts multiple portal areas (onboarding, dashboard, contracts, billing documents, payments, and bulk operations). However, the way I implemented the portal reduces the risk and cost of this evolution in four concrete ways:
+
+\begin{itemize}
+  \item \textbf{Reusable UI building blocks and tokens:}
+  because core UI behaviour is expressed in shared components and SCSS tokens (inputs, tables, cards, modals, focus rules, spacing, contrast), large UX changes can be applied at the system layer and propagated across pages. This is particularly important for a redesign that will introduce new states, warnings, and bulk-selection workflows.
+
+  \item \textbf{Server-driven action gating (allowed operations):}
+  the multi-account model introduces stronger rules (e.g., blocking moves when there is debt, limiting allowed operations depending on account characteristics). Since the portal already consumes server-authoritative \texttt{allowedOperations} and uses it to render and enable actions, the UI can evolve by extending backend rules rather than duplicating complex eligibility logic on the client.
+
+  \item \textbf{Dual-shell responsiveness (table on desktop, cards on mobile):}
+  much of the portal consists of high-density lists. The current responsive strategy already separates data/query logic from representation: tables remain efficient on desktop while mobile uses card-based navigation into detail views. This is directly compatible with a future UX where users act on selected contracts and then apply account-level changes through guided flows.
+
+  \item \textbf{Resilient payment orchestration:}
+  the proposed redesign identifies payments as one of the most complex user journeys. The portal already treats payments as stateful workflows (with persistent identifiers, return-from-provider handling, and explicit transaction semantics). This provides a stable base for extending payments to multi-account contexts (e.g., selecting payment methods based on the account implied by the selected DVOs).
+\end{itemize}
+
+\subsection{Potential portal evolutions aligned with the change request}
+\label{sec:conclusion_future_work_portal}
+
+Based on the announced direction, the following evolutions are natural next steps for the portal:
+
+\begin{itemize}
+  \item \textbf{Dashboard redesign for holder-level visibility:}
+  introduce holder-level totals and dedicated entry points for unpaid invoices and prepaid balance risk (e.g., contracts with missing/negative balance), keeping the dashboard as a fast operational decision surface.
+
+  \item \textbf{Contracts: contract settings as a guided workflow:}
+  implement an ``Update Contract Settings'' flow operating over selected contracts, with clear multi-step guidance (first define tolling characteristics, then choose the applicable payment method). This would extend the existing patterns of bulk selection, pre-validation, and server-driven permission checks.
+
+  \item \textbf{Onboarding: revised step order and stronger constraints:}
+  reorder steps so tolling method selection happens earlier, and enforce constraints such as ``Fuel Card implies only one vehicle'' without degrading usability. The existing step-based state model and validation patterns provide a strong base for this change.
+
+  \item \textbf{Billing documents and consolidated views:}
+  maintain per-account invoices/statements while introducing holder-level consolidated documents for user-requested aggregation (explicitly non-payable), keeping the portal consistent with the underlying financial structure.
+
+  \item \textbf{Payments: payment method management centred on affected contracts:}
+  redesign payment method management to list methods first, then show associated contracts and offer actions (set default for the affected scope, update method for selected contracts, delete when safe). This aligns with the overall goal of hiding the account model while keeping actions understandable and auditable.
+\end{itemize}
+
+\subsection{Accessibility maturity as continuous work}
+\label{sec:conclusion_future_work_accessibility}
+
+Even though Iteration~3 established a strong accessibility baseline through standardisation, accessibility should remain a continuous concern as the portal evolves. A redesign of this scale (multi-account, more bulk operations, more guided flows) increases interaction complexity and therefore the risk of regressions in keyboard navigation, focus management, and accessible naming. The most sustainable strategy is to keep accessibility enforcement at the component and token layers, and to treat tools such as Silktide and WAVE as recurring regression checks complemented by manual validation on critical flows~\cite{wcag21,silktide_accessibility,webaim_wave}.
+
+\section{Final Remarks}
+\label{sec:conclusion_final}
+
+The implementation described in this dissertation demonstrates that building a self-service portal for operational users is primarily an engineering challenge of \textbf{consistency, resilience, and explainability}. The product must remain predictable under interruptions, usable under mobile constraints, and safe under high-impact actions involving contracts, assets, and payments.
+
+By structuring the portal around reusable UI building blocks, token-based design decisions, server-driven operational constraints, and workflow-oriented payment orchestration, I produced an implementation that is not only functional for today’s scope, but structurally prepared for future evolution. The announced change request is therefore not an external disruption to a fragile system; it is an opportunity to apply the same principles at a larger scale: concentrate variability into well-defined layers, keep user interaction centred on meaningful entities (contracts and vehicles), and preserve quality through system-level rules rather than page-by-page fixes.

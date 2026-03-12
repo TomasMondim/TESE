@@ -1,14 +1,8 @@
-\begin{abstract}
-In large-scale management platforms — such as those used for tolling, public services, or enterprise systems — the frontend experience is often deprioritized in favor of backend complexity. Historically, this leads to a recurrent pattern of user dissatisfaction, particularly in navigating, understanding, and interacting with these interfaces.
+Large-scale operational portals are often developed under strong technical and organisational constraints, where delivery pressure can push usability and accessibility decisions to the background. In practice, this frequently results in inconsistent interaction patterns, fragile mobile behaviour in data-dense screens, and accessibility issues discovered late in the lifecycle.
 
-This dissertation aims to reverse that pattern by placing \textbf{accessibility}, \textbf{responsiveness}, and \textbf{modularity} at the core of the development process. The project focuses on the frontend architecture of a real tolling platform intended for thousands of users, primarily professional drivers and transport companies.
+This dissertation presents a study conducted alongside the development of a real self-service portal in the tolling domain. While implementing the application, I systematically documented the engineering and UX choices made across iterations, using them as a basis for analysis and for guiding subsequent decisions. The aim was not only to deliver functionality, but to understand how specific process and architectural options influence quality attributes such as maintainability, responsiveness, and accessibility, and how those choices can make future changes safer and cheaper.
 
-In addition to its practical component, this work incorporates research activities throughout the development process. These investigations support informed decisions and contribute to a critical reflection on the design and engineering of large-scale digital platforms.
-
-By designing a highly modular Angular application that complies with WCAG 2.1 accessibility guidelines, adapts seamlessly across screen sizes, and is structured for long-term scalability, this work aspires not only to meet business and technical requirements, but also to propose a shift in how such platforms are conceptualized and built.
-
-This dual focus — practical implementation and methodological innovation — helps position \textbf{user experience} as a critical, not secondary, concern in large-scale digital ecosystems.
-\end{abstract}
+The work discusses iterative delivery practices, standardisation through reusable UI components and design tokens, and the use of continuous validation (functional testing and accessibility auditing) to reduce regressions. Rather than treating accessibility and responsive behaviour as isolated fixes, the dissertation analyses how they can be approached as properties of the system through deliberate design and implementation patterns.
 
 \keywords{
 Accessibility \and

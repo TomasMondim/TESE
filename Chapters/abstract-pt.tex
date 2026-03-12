@@ -1,14 +1,10 @@
-\begin{abstract}
 
-Em plataformas de gestão de grande escala — como aquelas utilizadas para portagens, serviços públicos ou sistemas empresariais — a experiência no frontend é frequentemente desvalorizada em relação à complexidade do backend. Historicamente, isto leva a um padrão recorrente de insatisfação dos utilizadores, sobretudo na navegação, compreensão e interação com estas interfaces.
+Em portais operacionais de grande escala, o desenvolvimento é frequentemente condicionado por complexidade técnica, dependências externas e pressão de entrega. Nesse contexto, decisões relacionadas com usabilidade, responsividade e acessibilidade tendem a ser tratadas como ajustes pontuais, surgindo inconsistências de interação, dificuldades de uso em dispositivos móveis (sobretudo em ecrãs densos em dados) e problemas de acessibilidade identificados tardiamente.
 
-Esta dissertação propõe-se inverter esse paradigma, colocando a \textbf{acessibilidade}, a \textbf{responsividade} e a \textbf{modularidade} no centro do processo de desenvolvimento. O projeto foca-se na arquitetura frontend de uma plataforma real de gestão de portagens, destinada a milhares de utilizadores, principalmente motoristas profissionais e empresas de transporte.
+Esta dissertação apresenta um estudo conduzido em paralelo com o desenvolvimento de um portal de self-service no domínio de portagens. Ao longo da implementação, fui analisando e registando de forma sistemática as escolhas técnicas e de experiência do utilizador feitas em cada iteração, usando essa documentação como base para refletir sobre o impacto dessas decisões. O objetivo não foi apenas entregar funcionalidades, mas compreender como determinadas opções de processo e arquitetura influenciam atributos como manutenção, consistência, responsividade e acessibilidade, e de que forma podem facilitar alterações futuras com menor risco e menor custo.
 
-Através da construção de uma aplicação Angular altamente modular, em conformidade com as diretrizes de acessibilidade WCAG 2.1, adaptável a diferentes tamanhos de ecrã e estruturada para escalabilidade futura, este trabalho pretende não só responder a exigências técnicas e de negócio, mas também servir como exemplo de boas práticas para futuros projetos digitais com elevados requisitos.
+O trabalho discute práticas de entrega iterativa, a padronização através de componentes reutilizáveis e “design tokens”, e a validação contínua (testes funcionais e auditorias de acessibilidade) como mecanismo para reduzir regressões e aumentar previsibilidade. Em vez de tratar acessibilidade e responsividade como correções isoladas, a dissertação analisa como estas podem ser encaradas como propriedades do sistema quando suportadas por padrões e decisões de implementação consistentes.
 
-Este duplo foco — implementação prática e reflexão metodológica — ajuda a posicionar a engenharia de frontend como uma preocupação crítica, e não secundária, no contexto de ecossistemas digitais complexos.
-
-\end{abstract}
 
 \keywords{
 Acessibilidade \and

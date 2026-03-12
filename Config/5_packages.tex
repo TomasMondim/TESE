@@ -1,6 +1,6 @@
 %!TEX root = ../template.tex
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%% Config/7_package.tex
+%% Config/5_packages.tex
 %% NOVA thesis configuration file
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -30,25 +30,68 @@
 \newcommand{\pdfLaTeX}{pdf\LaTeX}
 \definecolor{Schlgray}{gray}{0.95}
 
-
 %%============================================================
 %%  ADD YOUR PACKAGES AND OTHER CUSTOMIZATIONS HERE
 %%============================================================
 
-% \usepackage[orphans/prevent, widows/prevent]{widows-and-orphans} % add warnings about widows and orphans to “template.log”
-% \usepackage{refcheck}     % list used and unused labels
+\usepackage{paralist}     % To enable customizable enumerates.
 
-\usepackage{paralist}     % To enable costumizable enumerates.  See the documentation.
+\usepackage[textsize=footnotesize]{todonotes}  % TODO notes in the text
 
-\usepackage[textsize=footnotesize]{todonotes}  % To register TODO notes in the text
-
-\usepackage{makecell}      % Multiline table cells and control vertical and horizontal alignment
+\usepackage{makecell}      % Multiline table cells
 
 \usepackage{tcolorbox}    % pretty print color boxes
+
+% --- Listings (code blocks) ---
 \usepackage{listings}
 \usepackage{xcolor}
 
-% --- Define JavaScript first (some listings installs don't ship JS by default) ---
+% ------------------------------------------------------------
+% Listings: define languages locally to avoid TeX capacity loops
+% and “language css undefined” problems on some TeX installs.
+% ------------------------------------------------------------
+
+% --- HTML (custom, minimal but robust) ---
+\lstdefinelanguage{HTML}{
+  sensitive=true,
+  alsoletter={<>=-},
+  morecomment=[s]{<!--}{-->},
+  morestring=[b]",
+  morestring=[b]',
+  morekeywords={
+    html,head,body,title,meta,link,style,script,
+    div,span,section,header,footer,nav,main,article,aside,
+    h1,h2,h3,h4,h5,h6,p,small,strong,em,br,hr,
+    ul,ol,li,a,img,button,
+    form,label,input,select,option,textarea,
+    table,thead,tbody,tfoot,tr,th,td
+  }
+}
+% aliases
+\lstdefinelanguage{html}[]{HTML}{}
+
+% --- CSS (custom) ---
+\lstdefinelanguage{css}{
+  sensitive=true,
+  alsoletter={-},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+  morekeywords={
+    color,background,background-color,background-image,
+    font,font-size,font-family,font-weight,line-height,
+    display,flex,grid,block,inline,none,
+    margin,padding,border,border-radius,box-shadow,
+    width,height,max-width,min-width,max-height,min-height,
+    position,relative,absolute,fixed,sticky,top,left,right,bottom,
+    justify-content,align-items,align-content,flex-direction,flex-wrap,gap,
+    overflow,opacity,z-index,transform,transition
+  }
+}
+% aliases
+\lstdefinelanguage{CSS}[]{css}{}
+
+% --- JavaScript ---
 \lstdefinelanguage{JavaScript}{
   sensitive=true,
   morekeywords={
@@ -72,19 +115,10 @@
     require,set,static,string,symbol,type,undefined,union,unknown
   }
 }
-
-% --- Aliases (so language=typescript also works) ---
+% aliases
 \lstdefinelanguage{typescript}[]{TypeScript}{}
 
-% (Optional) HTML (if you use language=HTML/html)
-\lstdefinelanguage{HTML}[]{XML}{
-  sensitive=true,
-  morecomment=[s]{<!--}{-->},
-  morestring=[b]",
-  morestring=[b]'
-}
-\lstdefinelanguage{html}[]{HTML}{}
-
+% --- Global listing style ---
 \lstset{
   basicstyle=\ttfamily\small,
   breaklines=true,
@@ -93,41 +127,7 @@
   showstringspaces=false
 }
 
-% \usepackage{indentfirst}       % Indent first list after a (sub)section title
-
-% \usepackage{algorithm2e}
-% \RestyleAlgo{ruled}
-
-% \usepackage{minted}    % Fontification of source code listings
-
-% \usepackage{listings}    % Fontification of source code listingsConfig/5_packages.tex
-%                          % In alternative, use the package “minted” (highly recomended)
-
-% \lstset{
-%     captionpos=t,
-%     basicstyle={\ttfamily\footnotesize},
-%     numbers=left,
-%     numberstyle={\ttfamily\tiny},
-%     tabsize=2,
-%     language=Java,
-%     float,
-%     frame=single,
-%     columns=fullflexible,
-%     breaklines=true,
-%     postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
-%     inputencoding=utf8,
-%     extendedchars=true,
-%     literate=
-%       {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
-%       {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
-%       {à}{{\`a}}1 {è}{{\`e}}1 {ì}{{\`i}}1 {ò}{{\`o}}1 {ù}{{\`u}}1
-%       {À}{{\`A}}1 {È}{{\'E}}1 {Ì}{{\`I}}1 {Ò}{{\`O}}1 {Ù}{{\`U}}1
-%       {ä}{{\"a}}1 {ë}{{\"e}}1 {ï}{{\"i}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
-%       {Ä}{{\"A}}1 {Ë}{{\"E}}1 {Ï}{{\"I}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
-%       {â}{{\^a}}1 {ê}{{\^e}}1 {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1
-%       {Â}{{\^A}}1 {Ê}{{\^E}}1 {Î}{{\^I}}1 {Ô}{{\^O}}1 {Û}{{\^U}}1
-%       {œ}{{\oe}}1 {Œ}{{\OE}}1 {æ}{{\ae}}1 {Æ}{{\AE}}1 {ß}{{\ss}}1
-%       {ç}{{\c c}}1 {Ç}{{\c C}}1 {ø}{{\o}}1 {å}{{\r a}}1 {Å}{{\r A}}1
-%       {€}{{\EUR}}1 {£}{{\pounds}}1
-% }
-
+% --- Wrapper environments (optional but recommended) ---
+\lstnewenvironment{HTMLListing}{\lstset{language=HTML}}{}
+\lstnewenvironment{CSSListing}{\lstset{language=css}}{}
+\lstnewenvironment{TSListing}{\lstset{language=TypeScript}}{}
