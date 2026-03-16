@@ -131,3 +131,11 @@
 \lstnewenvironment{HTMLListing}{\lstset{language=HTML}}{}
 \lstnewenvironment{CSSListing}{\lstset{language=css}}{}
 \lstnewenvironment{TSListing}{\lstset{language=TypeScript}}{}
+
+% Hide access dates such as “visited on ...” in bibliography
+\AtEveryBibitem{%
+  \clearfield{urldate}%
+  \clearfield{urlyear}%
+  \clearfield{urlmonth}%
+  \clearfield{urlday}%
+}
