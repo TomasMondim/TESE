@@ -1,72 +1,88 @@
 \chapter{Solution Scope and Design Approach}
 \label{chap:proposal}
 
-This chapter defines the scope of the solution addressed in this dissertation and clarifies how the work developed within the \gls{triangle} industrial project is framed from the perspective of this thesis. The objective is not to claim the delivery of the entire platform by a single contributor, but rather to make explicit which part of the broader development effort is analysed here and which design and engineering concerns guided that contribution.
+This chapter defines the scope of the solution addressed in this dissertation and clarifies how the work developed within \gls{triangle}, the internal name used by A-to-Be for the industrial project in which this work was carried out, is framed from the perspective of this thesis. The objective is not to claim the delivery of the entire platform by a single contributor, but rather to make explicit which part of the broader development effort is addressed here and which design and engineering concerns guided that contribution.
 
-More specifically, this dissertation focuses on the frontend development of a feature-rich customer \gls{ssp} for tolling operations, with particular attention to the decisions required to support complex workflows while preserving accessibility, responsiveness, consistency, and maintainability. In this sense, the chapter does not present the portal as an abstract proposal detached from implementation. Instead, it consolidates the requirements, architectural direction, and quality strategy that guided the work later described in Chapter~\ref{chap:implementation}.
+More specifically, this dissertation focuses on the frontend development of a feature-rich customer \gls{ssp} for tolling operations, with particular attention to the decisions required to support complex workflows while preserving accessibility, responsiveness, consistency, and maintainability. In this sense, the chapter does not present the portal as an abstract proposal detached from implementation. Instead, it consolidates the requirements, architectural direction, and quality priorities that guided the work later described in Chapter~\ref{chap:implementation}.
+
+It is also important to clarify that the project did not start from a complete previous portal that could simply be adapted. However, development did build on an existing baseline codebase and previously established technical conventions from the same industrial ecosystem. This made it possible to avoid creating every structural element from scratch and to accelerate the initial phases of development, while still requiring substantial implementation, extension, and consolidation work to support the target portal.
 
 Beyond implementing features according to business needs, the approach adopted in this project treated cross-cutting quality attributes as structural concerns from the outset. Accessibility, responsive behaviour, modular decomposition, and reusable interaction patterns were therefore considered part of the solution itself rather than later refinements. This was particularly important because the portal had to support multi-step onboarding, dense operational views, payment-related flows, and authenticated management areas that would continue to evolve across iterations.
 
-This chapter is structured as follows. Section~\ref{sec:proposal-requirements} presents the main functional and non-functional requirements that shaped the solution. Section~\ref{sec:proposal-architecture} describes the system context and the architectural direction adopted for the frontend contribution, with emphasis on modularity, integration boundaries, and maintainability. Finally, Section~\ref{sec:proposal-testing} outlines the testing and validation strategy used to support implementation quality and reduce regression risk during iterative delivery.
+This chapter is structured as follows. Section~\ref{sec:proposal-requirements} presents the usage context together with the functional and quality requirements that shaped the solution. Section~\ref{sec:proposal-architecture} describes the system context and the architectural direction adopted for the frontend contribution, with emphasis on modularity, integration boundaries, and maintainability. Finally, Section~\ref{sec:proposal-testing} briefly clarifies how the achievement of the proposed solution is later validated in the dissertation.
 
 \section{Requirements}
 \label{sec:proposal-requirements}
 
-\subsection{Functional Requirements}
+This section presents the main requirements that shaped the frontend solution. For clarity, they are organised into two complementary perspectives: first, the user context and the main functional capabilities expected from the portal; second, the quality requirements that the solution must preserve, especially in terms of accessibility, responsiveness, and long-term maintainability.
 
-The customer portal supports a broad set of business functionalities required to enable digital self-service in tolling operations. These functionalities span customer onboarding, account and contract administration, vehicle and \gls{obu} management, payment and billing workflows, consultation of operational records, and selected support-related actions. In practice, these requirements were delivered incrementally across iterations, but they are consolidated here to clarify the functional scope addressed by the frontend work analysed in this dissertation.
+\subsection{User Context and Main User Profiles}
+
+Before detailing the portal’s capabilities, it is important to clarify who the main users are and what characterises their context of use, since many of the requirements presented in this chapter emerge directly from that reality.
+
+The main users of the customer portal are professional truck drivers and fleet managers or company representatives responsible for tolling-related administration. Although these user groups have different responsibilities, both interact with the portal in operational contexts where time pressure, interruptions, and the need for quick task completion are common. The portal also cannot assume a uniformly high level of digital fluency. Some users are comfortable with digital tools, but others are less agile with technology and benefit from clearer step-by-step guidance, more explicit validation, and stronger visibility of system state.
+
+This usage context has direct implications for frontend design. Fleet managers may need to deal with multiple vehicles, contracts, balances, and payment states in the same session, often through data-dense screens and repetitive administrative actions. Truck drivers or other field-oriented users may interact in shorter sessions, sometimes from smaller devices or under distracting conditions, and therefore require straightforward navigation, clear feedback, and minimal ambiguity. As a result, the portal must support not only functional completeness, but also low-friction interaction, recoverability, and consistency across devices and workflows.
+
+These characteristics help explain why the solution gives particular attention to step-based flows, clear progression, accessible interaction patterns, responsive representations for dense information, and reusable interface structures that reduce inconsistency across the product.
+
+\subsection{Functional Scope and Main Capabilities}
+
+The customer portal supports a broad set of business functionalities required to enable digital self-service in tolling operations. These functionalities span customer onboarding, account and contract administration, vehicle and \gls{obu} management, payment and billing workflows, consultation of operational records, and selected support-related actions. In practice, these capabilities were delivered incrementally across iterations, but they are consolidated here to clarify the functional scope addressed by the frontend work discussed in this dissertation.
 
 To support these goals, the frontend integrates with multiple backend services exposed through \glspl{api}, enabling the retrieval, submission, and synchronisation of operational and commercial data. The user interface combines forms, tables, detail views, step-based flows, and contextual actions to support workflows such as customer registration, vehicle registration, payment configuration, top-ups and refunds, contract consultation, billing document access, and visibility over trip and payment history. Navigation is organised through a permission-aware structure aligned with the user’s role and account context, ensuring that users are exposed only to the functional areas and actions relevant to their responsibilities. Internal operational roles such as customer support or administrative back-office users are handled through separate internal tools and are outside the scope of this dissertation.
 
-The functional structure of the portal is organised around a set of major areas that reflect the main operational goals of end users:
+From the end-user perspective, the functional scope of the portal is organised around a set of major areas that reflect their main operational goals:
 
 \begin{itemize}
     \item \textbf{Onboarding}, covering the initial registration journey, including customer information, vehicle information, tolling configuration, review, and payment-related activation steps;
     \item \textbf{Dashboard}, providing a first authenticated overview of the account state and shortcuts to frequent tasks;
-    \item \textbf{Contracts}, supporting consultation and contextual actions over contractual entities and related prepaid/postpaid behaviour;
+    \item \textbf{Contracts}, supporting consultation and contextual actions over contractual entities and related prepaid or postpaid behaviour;
     \item \textbf{Trips}, focused on the visualisation and filtering of tolling activity records;
     \item \textbf{Vehicles / \glspl{obu}}, supporting management of fleet assets and associated onboard units;
     \item \textbf{Payments}, covering payment history, payment settings, reusable payment methods, and exception flows;
     \item \textbf{Billing Documents}, providing access to statements or invoices depending on account type, together with related actions such as download, dispute, or payment;
-    \item \textbf{Support and Profile}, covering user/account settings and support-related access points where applicable.
+    \item \textbf{Support and Profile}, covering user or account settings and support-related access points where applicable.
 \end{itemize}
 
-In addition to internal backend services, some workflows depend on external systems such as identity services, payment providers, \gls{crm}-related integrations, and logistics-related services where applicable. These integrations are relevant because they shape the frontend behaviour of the portal, particularly in onboarding, authentication, lifecycle communication, and payment execution.
+In addition to internal backend services, some workflows depend on external systems such as identity services, payment providers, \gls{crm}-related integrations, and logistics-related services where applicable. These integrations are relevant because they shape frontend behaviour, particularly in onboarding, authentication, lifecycle communication, and payment execution.
 
-Overall, the functional requirements illustrate that the portal is not a collection of isolated pages, but a unified operational platform that must support end-to-end customer workflows through a coherent and evolvable frontend structure.
+Overall, this functional scope shows that the portal is not a collection of isolated pages, but a unified operational platform that must support end-to-end customer workflows through a coherent and evolvable frontend structure.
 
-\subsection{Accessibility Requirements}
+\subsection{Quality Requirements}
 
-Accessibility is treated in this dissertation as a first-class quality requirement and as a property that must be preserved throughout implementation. The portal is developed with alignment to \gls{wcag}~2.1 Level~\gls{aa}~\cite{wcag21}, and accessibility is understood not only as visual compliance, but as the ability of users to perceive, operate, and understand the platform across a range of abilities, devices, and assistive technologies.
+In addition to functional scope, the solution is shaped by a set of quality requirements that are central to the portal’s viability in a real operational context. In this dissertation, the most relevant are accessibility, responsiveness, and long-term maintainability.
+
+\paragraph{Accessibility.}
+
+Accessibility is treated as a first-class quality requirement and as a property that must be preserved throughout implementation. The portal is developed with alignment to \gls{wcag}~2.1 Level~\gls{aa}~\cite{wcag21}, and accessibility is understood not only as visual compliance, but as the ability of users to perceive, operate, and understand the platform across a range of abilities, devices, and assistive technologies.
 
 This is particularly relevant because the portal contains complex forms, multi-step onboarding journeys, dense operational views, and interactive components such as filters, tables, tabs, cards, modals, and action menus. Accordingly, the solution requires semantic \gls{html} structure, robust labelling, support for keyboard navigation, visible focus states, sufficient contrast, and appropriate use of \gls{aria} roles and attributes where native semantics are not sufficient. In addition, accessible naming, logical reading order, and consistent heading structure are necessary to ensure that interaction remains understandable in real usage contexts.
 
 The multilingual nature of the platform also introduces an additional requirement: internationalisation must preserve accessibility semantics. Localised labels, feedback messages, form instructions, and accessible attributes must remain coherent across supported languages so that language support does not introduce usability or accessibility regressions.
 
-In this project, accessibility is therefore framed as an engineering property rather than a one-time compliance exercise. It must be supported by shared components, design-system rules, and recurrent validation activities so that it remains sustainable as the portal grows and changes.
+For these reasons, accessibility is framed here as an engineering property rather than a one-time compliance exercise. It must be supported by shared components, design-system rules, and recurrent validation activities so that it remains sustainable as the portal grows and changes.
 
-\subsection{Responsiveness Requirements}
+\paragraph{Responsiveness.}
 
-Responsiveness is also a central requirement because the portal is used across different devices and viewport sizes, including desktop and mobile-oriented contexts. In this setting, responsive behaviour cannot be reduced to visual adaptation alone. It must also preserve usability, task efficiency, and action discoverability when screen space becomes limited.
+Responsiveness is also a central quality requirement because the portal is used across different devices and viewport sizes, including desktop and mobile-oriented contexts. In this setting, responsive behaviour cannot be reduced to visual adaptation alone. It must also preserve usability, task efficiency, and action discoverability when screen space becomes limited.
 
 This requirement is particularly important in data-heavy areas, where traditional desktop tables can become difficult to interpret or operate on smaller screens. The solution therefore requires responsive strategies that preserve clarity and actionability rather than simply compressing columns into narrower layouts. In practical terms, this means ensuring that dense information remains readable, that labels and controls preserve their relationships, and that important actions remain reachable and understandable without relying on overly precise pointer interaction.
 
 Responsive behaviour must also remain consistent with accessibility requirements and with the broader design system. Layout changes, spacing adjustments, and mobile-specific representations should not compromise semantics, focus order, readability, or interaction predictability. For this reason, responsiveness is treated throughout this dissertation as both a visual and interaction concern that must be validated iteratively as part of the frontend solution.
 
-\subsection{Scalability and Modularity}
+\paragraph{Maintainability and evolution.}
 
-Scalability and modularity are treated as central architectural requirements because the portal is a multi-domain application expected to evolve over time. In large-scale web platforms, deferring modularisation typically leads to duplicated logic, fragmented interaction patterns, and technical debt that becomes increasingly expensive to resolve. To reduce this risk, the frontend is structured around feature-specific modules and reusable shared building blocks.
+Because the portal is a multi-domain application expected to evolve over time, maintainability is treated as a central quality requirement. In large-scale web platforms, deferring structural organisation typically leads to duplicated logic, fragmented interaction patterns, and technical debt that becomes increasingly expensive to resolve.
 
-At the functional level, many pages rely on recurring interaction patterns such as forms, tables, filters, contextual actions, cards, modals, and detail views. The solution therefore requires shared \gls{ui} components and services that can be configured and reused across multiple domains while preserving consistent behaviour. This is especially relevant for cross-cutting concerns such as validation feedback, accessibility rules, responsive behaviour, and action presentation.
+For this reason, the frontend solution must support clear separation between feature domains, reuse of shared building blocks, and controlled extension of existing modules. At the functional level, many pages rely on recurring interaction patterns such as forms, tables, filters, contextual actions, cards, modals, and detail views. The solution therefore requires shared \gls{ui} components and services that can be reused across multiple domains while preserving consistent behaviour. This is especially relevant for cross-cutting concerns such as validation feedback, accessibility rules, responsive behaviour, and action presentation.
 
-Scalability must also be considered from the perspective of data volume and operational load. Several portal areas deal with high-volume datasets, so the solution requires pagination, filter-driven queries, on-demand loading, and efficient rendering patterns capable of maintaining responsive interaction as data grows. At the same time, the codebase must remain adaptable to future functional additions without forcing large-scale restructuring of existing modules.
-
-For these reasons, modularity in this dissertation is not treated merely as an implementation preference. It is a requirement tied directly to maintainability, consistency, and the long-term viability of the portal.
+Maintainability must also be considered from the perspective of future growth. Several portal areas deal with high-volume datasets and evolving business rules, so the codebase must remain adaptable to new requirements without forcing large-scale restructuring of existing modules. In this sense, modularity is treated not as an isolated requirement by itself, but as the architectural response to the maintainability and long-term evolution needs of the portal.
 
 \section{Architecture Overview}
 \label{sec:proposal-architecture}
 
-To position the frontend solution analysed in this dissertation, it is necessary to describe the broader system context in which the portal operates. Figure~\ref{fig:system-architecture} presents the high-level system view, with the \gls{ssp} highlighted as the customer-facing application addressed in this work.
+To position the frontend solution analysed in this dissertation, it is necessary to describe the broader system context in which the portal operates. At a high level, the \gls{ssp} acts as the customer-facing layer between end users and a set of surrounding identity, tolling, billing, and support-related services. Figure~\ref{fig:system-architecture} presents the detailed system context used in the project, with the \gls{ssp} highlighted as the customer-facing application addressed in this work.
 
 \begin{figure}[H]
 \centering
@@ -75,7 +91,7 @@ To position the frontend solution analysed in this dissertation, it is necessary
 \label{fig:system-architecture}
 \end{figure}
 
-The \gls{ssp} is the main interface through which end users---such as professional drivers or company representatives---perform digital self-service operations related to tolling. Through this portal, users can register and manage vehicles, configure tolling and payment settings, consult billing documents, monitor operational status, manage contracts and \glspl{obu}, and access account-related information.
+The \gls{ssp} is the main interface through which end users, such as professional drivers, fleet managers, and company representatives, perform digital self-service operations related to tolling. Through this portal, users can register and manage vehicles, configure tolling and payment settings, consult billing documents, monitor operational status, manage contracts and \glspl{obu}, and access account-related information.
 
 Although presented to users as a unified interface, the portal depends on multiple surrounding systems and services. These include:
 
@@ -94,23 +110,17 @@ From an implementation perspective, the frontend contribution described in this 
     \item \textbf{Portal application implementation}, where the Angular frontend itself is developed, including onboarding flows, authenticated areas, shared components, routing structure, and integration logic.
 \end{itemize}
 
-The portal frontend is implemented as a modular Angular application, organised into feature domains and shared layers. Feature-specific modules encapsulate domain functionality such as onboarding, payments, contracts, trips, or vehicle/\gls{obu} management. Shared services support communication with backend \glspl{api}, and shared \gls{ui} components promote reuse of interaction patterns and design-system rules. This separation of concerns helps keep domain logic, presentation logic, and cross-cutting behaviour sufficiently decoupled to support iterative evolution.
+The portal frontend is implemented as a modular Angular application, organised into feature domains and shared layers. Feature-specific modules encapsulate domain functionality such as onboarding, payments, contracts, trips, or vehicle and \gls{obu} management. Shared services support communication with backend \glspl{api}, and shared \gls{ui} components promote reuse of interaction patterns and design-system rules. This separation of concerns helps keep domain logic, presentation logic, and cross-cutting behaviour sufficiently decoupled to support iterative evolution.
 
-The visual and interaction layer is also aligned with a central design-system-oriented approach so that layout, typography, spacing, component behaviour, responsiveness, and accessibility can be applied consistently across modules. This is an important part of the architecture because, in practice, long-term maintainability depends not only on service decomposition, but also on controlling \gls{ui} variability as the product grows.
+The visual and interaction layer is also aligned with a design-system-oriented approach so that layout, typography, spacing, component behaviour, responsiveness, and accessibility can be applied consistently across modules. This is an important part of the architecture because, in practice, long-term maintainability depends not only on service decomposition, but also on controlling \gls{ui} variability as the product grows.
 
 Overall, this architectural setup supports a cohesive user experience while preserving the ability to evolve the portal incrementally, integrate additional requirements, and extend the system without destabilising the existing frontend structure.
 
-\section{Testing and Validation Strategy}
+\section{Validation Perspective}
 \label{sec:proposal-testing}
 
-Quality assurance is integrated into the delivery lifecycle through a combination of developer validation, team workflow practices, automated checks, and targeted manual verification. In the context of this dissertation, testing is not treated as a single final phase, but as a recurrent activity that supports correctness, consistency, and regression control throughout iterative implementation.
+From the perspective of this dissertation, the solution is not only defined by what is implemented, but also by how its adequacy is later assessed. The detailed testing and validation evidence is presented in Chapter~\ref{chap:testing}, but it is useful at this stage to clarify the general validation perspective adopted in the work.
 
-Each implemented task is first validated manually by the developer responsible for the change. This validation covers functional behaviour, interaction correctness, visual conformance, responsive behaviour, and accessibility-related aspects, especially when shared components are affected. Because shared components propagate behaviour across multiple pages, changes at that level require verification in the different contexts where the component is reused, reducing the risk of hidden regressions.
+The implemented solution is later assessed through evidence collected during the project lifecycle, including functional validation in iterative delivery cycles, review moments with the client, usability-oriented feedback, and accessibility verification on relevant workflows. In this sense, the dissertation does not evaluate the proposed solution only in terms of technical completion, but also in terms of whether the implemented frontend supports the intended operational tasks with sufficient clarity, consistency, and quality.
 
-After developer validation, implemented work is validated through the project workflow, including quality assurance activities performed by the \gls{qa} team. These checks include retesting acceptance criteria, exploring edge cases, reproducing reported issues, and recording defects when behaviour deviates from expectations. In parallel, continuous integration checks provide an additional safety layer by detecting build problems and other integration issues early in the delivery cycle.
-
-Accessibility validation is performed on selected views and workflows, focusing on \gls{wcag}-aligned checks that are feasible within the project context. These checks include keyboard operability, focus behaviour, colour contrast, form semantics, and other interaction properties relevant to assistive use. Automated auditing tools can support part of this work, but validation must be complemented by manual checks, since dynamic workflows and complex interaction patterns are not reliably covered by automation alone.
-
-In addition to incremental validation during implementation, the platform also undergoes regression-oriented testing as part of release readiness. This is particularly relevant in a portal where multiple modules share components, services, and interaction patterns, because apparently local changes can have wider effects on behaviour across the system.
-
-Overall, the testing and validation strategy supports the central quality concerns of the dissertation: not only that features function correctly in isolation, but also that the portal remains coherent, accessible, and reliable as an integrated product evolving across multiple iterations.
+Accordingly, the role of the present chapter is to define the solution scope, requirements, and architectural direction, while the concrete validation of how far these objectives were achieved is developed later in Chapter~\ref{chap:testing}.

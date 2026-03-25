@@ -4,14 +4,20 @@
 \section{Overview}
 \label{sec:test_overview}
 
-This chapter describes how the Self-Service Portal was validated throughout development. Instead of treating testing as a final gate, the validation approach followed a layered structure aligned with the project’s Scrum cadence: (i) continuous functional validation within two-week sprints, (ii) design conformance checks on desktop and mobile once the UX design system stabilised, and (iii) targeted usability and accessibility validation to confirm that the portal remained understandable and operable for its intended audience.
+This chapter describes how the Self-Service Portal was validated throughout development. Rather than treating testing as a final-stage gate, validation was integrated into the project’s normal delivery lifecycle and carried out continuously as the product evolved.
 
-This structure reflects the reality of a production-oriented portal: most defects must be detected early through repeatable sprint routines, while more qualitative risks, such as payment friction or accessibility regressions, require additional forms of validation beyond functional checks alone.
+This point is especially relevant in the context of this dissertation because the portal was not developed as an isolated academic prototype. It was implemented within a real industrial project, progressively reviewed by the client, and refined across repeated feedback cycles. As a result, validation involved more than confirming that individual features technically worked: it also included verifying whether the implemented frontend matched the intended user experience, whether it aligned with stakeholder expectations, and whether the portal remained usable and accessible as its scope expanded.
+
+The validation approach followed a layered structure aligned with the project’s Scrum cadence: (i) continuous functional validation within two-week sprints, (ii) recurring review and demonstration moments with the client, (iii) design conformance checks once the UX system stabilised, and (iv) targeted usability and accessibility validation to assess risks that functional testing alone cannot fully reveal.
+
+This layered strategy reflects the reality of a production-oriented portal. Most defects must be detected early through repeatable sprint routines, while more qualitative risks, such as unclear payment behaviour, onboarding friction, or accessibility regressions, require additional forms of validation beyond basic functional checks.
 
 \section{Functional Testing as Part of the Scrum Delivery Loop}
 \label{sec:test_functional_scrum}
 
-As discussed in earlier chapters, the portal was developed using Scrum with two-week sprints. From a testing perspective, this cadence made it possible to treat each sprint as a complete mini-cycle: implement a slice of functionality, validate it, fix defects while context was still fresh, and only then move forward.
+As discussed in earlier chapters, the portal was developed using Scrum with two-week sprints. From a testing perspective, this cadence made it possible to treat each sprint as a complete mini-cycle: implement a functional slice, validate it, correct issues while implementation context was still fresh, and only then move forward.
+
+This delivery model was particularly valuable in a frontend project with many shared components and cross-cutting concerns. Since changes to common inputs, modals, lists, payment flows, validation patterns, and responsive representations could affect several parts of the portal simultaneously, each sprint’s validation effort also contributed to regression control and architectural stabilisation.
 
 \subsection{Testing Layers in Practice}
 \label{sec:test_layers}
@@ -19,11 +25,20 @@ As discussed in earlier chapters, the portal was developed using Scrum with two-
 Functional correctness was validated through two complementary layers:
 
 \begin{itemize}
-  \item \textbf{Sprint-level QA:} after development, each user story (or set of stories) was verified by a dedicated tester. This ensured that acceptance criteria were checked systematically and that regressions were detected immediately.
-  \item \textbf{Iteration-level cross-team validation:} at the end of each iteration, the portal was exercised by additional stakeholders from other teams. This acted as a second safety net, particularly effective at exposing edge cases and integration assumptions that are not always visible within a single feature team.
+  \item \textbf{Sprint-level QA:} after development, each user story (or set of stories) was verified by a dedicated tester. This ensured that acceptance criteria were checked systematically and that regressions were detected quickly.
+  \item \textbf{Iteration-level cross-team validation:} at the end of each iteration, the portal was also exercised by additional stakeholders from other teams. This acted as a second safety net, particularly effective at exposing integration assumptions, inconsistencies across flows, and edge cases that are not always visible within a single feature team.
 \end{itemize}
 
-In practice, these two layers covered the core of functional testing for the portal: critical flows were executed repeatedly on a predictable schedule, and defects were surfaced early enough to be corrected without destabilising subsequent work.
+In practice, these two layers covered the core of functional testing for the portal: critical flows were executed repeatedly on a predictable schedule, and issues were identified early enough to be corrected without destabilising subsequent work.
+
+\subsection{Client Review as an Ongoing Validation Mechanism}
+\label{sec:test_client_reviews}
+
+A particularly important aspect of validation came from direct client involvement. Approximately every two sprints, the frontend work was presented to the client so that the implemented functionality, flows, and visual behaviour could be reviewed in context.
+
+These review moments acted as a practical validation mechanism. They made it possible to confirm whether the delivered frontend matched the client’s expectations, whether certain flows should be adjusted, and whether the portal behaviour reflected the intended operational reality. In other words, validation did not rely only on internal QA or technical correctness; it also included recurring confirmation that the implemented solution was satisfactory from the client’s perspective.
+
+This was especially important in a portal such as the one studied in this dissertation. Many workflows are operational and business-sensitive, and small differences in terminology, step ordering, information hierarchy, or action visibility can affect how the client perceives the suitability of the product. By presenting the frontend regularly, the project reduced the risk of accumulating divergence between implementation and stakeholder expectations.
 
 \subsection{Design Conformance Checks (Desktop and Mobile) from Iteration 2}
 \label{sec:test_design_checks}
@@ -46,35 +61,106 @@ From an engineering standpoint, this outcome is strongly linked to the way the f
 
 Overall, this defect-resolution pattern supports an important thesis argument: frontend architecture decisions were not only about code cleanliness, but also about \emph{operational efficiency}. A codebase that concentrates common behaviour in shared components makes functional testing faster and fixes cheaper, which is particularly valuable under continuous delivery constraints.
 
-\section{Usability Validation with Users: Confidence and Risk Areas}
+\section{Usability Validation with Users}
 \label{sec:test_usability}
 
-Beyond sprint-level functional QA, a usability testing campaign provided qualitative confirmation that the portal was generally understandable and that navigation and interaction patterns were coherent. This gave confidence that the overall direction of the product was correct: users were able to complete typical portal tasks without requiring constant guidance. This assessment was also informed by internal usability feedback shared by project stakeholders, although the corresponding report is not publicly available.
+Beyond sprint-level QA and client reviews, the project also included a dedicated usability testing effort focused on the Self-Service Portal. This assessment was documented in an internal usability report prepared during the project and used to support design and frontend refinement.
 
-At the same time, usability validation helped identify where the remaining risk was concentrated. In this portal, the most sensitive and interruption-prone journey is payment-related: users must interpret financial context, choose a method, sometimes leave the portal through a redirect or embedded provider flow, and then return to a state that may still be pending.
+The value of this validation was not limited to identifying problems. It was also important in confirming that the general direction of the portal was correct. The report did not suggest that users had fundamental difficulty understanding the platform or progressing through its main workflows. On the contrary, the findings indicate that the portal already offered a usable baseline: users were generally able to follow the main structure, progress through representative tasks, and understand the purpose of the core areas of the product. At the same time, the report helped isolate the specific moments where friction, hesitation, or misinterpretation were concentrated.
+
+This dual role is particularly relevant for the dissertation. The usability exercise did not invalidate the frontend approach adopted in the project; rather, it validated its broader structure while revealing where targeted refinements would produce the greatest practical value.
+
+\subsection{Scope of the Usability Evaluation}
+\label{sec:test_usability_scope}
+
+The usability testing focused on representative tasks in the Self-Service Portal, especially around onboarding and early post-registration use. The evaluated tasks included becoming a customer through the onboarding flow, progressing through steps such as customer information, vehicle information, tolling method, and payment, understanding how to add vehicles in larger quantities, adding another vehicle, and changing the default payment method.
+
+This task selection was especially useful because it covered the portal’s most structurally important early interactions: account creation, vehicle registration, payment setup, and configuration clarity. These tasks also correspond directly to the areas where the frontend had to balance guidance, validation, recoverability, and operational efficiency.
+
+The findings in the report were organised by severity and frequency, which made it possible to distinguish between issues that were highly disruptive and issues that were more common but less severe. This is important because not all usability findings carry the same practical risk for real-world usage.
+
+\subsection{Positive Validation of the Overall Portal Direction}
+\label{sec:test_usability_positive}
+
+One of the most important contributions of the usability report was that it validated the overall usability direction of the portal. The findings did not indicate a general failure of the user experience. Instead, they showed that the main interaction model was sufficiently coherent for users to progress through representative tasks, and that the platform’s broad organisation was understandable in practice.
+
+This is an important result for the dissertation because it supports the claim that the frontend approach adopted in the project was sound at a structural level. Step-based onboarding, contextual actions, progressive disclosure of information, and focused task surfaces created a usable baseline that users could follow. In this sense, the report provides positive evidence that the portal was not merely functionally implemented, but also already viable as a user-facing operational product.
+
+Therefore, the usability report should not be interpreted only as a list of problems. It also functioned as validation that the portal’s broader organisation, flow structure, and interaction logic were aligned with user expectations to a meaningful extent.
+
+\subsection{What the Usability Findings Revealed}
+\label{sec:test_usability_findings}
+
+While the report validated the overall direction of the portal, it also showed that usability friction was concentrated in specific moments rather than distributed evenly across the product. This is, in itself, a constructive result: instead of pointing to a general breakdown of the user experience, the findings helped isolate the particular interactions where clarity and reassurance still needed improvement.
+
+Several findings were especially relevant:
+\begin{itemize}
+  \item \textbf{Some onboarding inputs and guidance mechanisms still created friction.} The report identified issues such as confusion around postal code formatting and ambiguity in the triggering of license plate lookup. These findings show that even when the overall onboarding structure is understandable, small details in field behaviour or system feedback can still slow progression and reduce confidence.
+  \item \textbf{Discoverability of some actions could be improved.} Certain elements related to downloads or configuration were not always immediately interpreted as actionable. This means that the functionality itself existed and was useful, but its visibility and affordance were not always as strong as they needed to be.
+  \item \textbf{Terminology and state visibility had a strong effect on user confidence.} Some findings suggest that users became less certain when statuses, warnings, or next-step indicators were not sufficiently explicit, even if the workflow itself remained technically valid.
+  \item \textbf{Specific interaction points generated local friction without invalidating the overall flow.} Findings related to Terms \& Conditions visibility, warnings, and the interpretation of certain buttons or settings did not indicate that users were unable to finish tasks, but rather that some moments required clearer signalling and better reassurance.
+\end{itemize}
+
+These results are consistent with the implementation challenges described in Chapter~\ref{chap:implementation}. In a portal with many multi-step and state-dependent interactions, the most important usability problems are often not catastrophic failures, but small ambiguities that increase hesitation, reduce confidence, or make the next step less obvious than it should be.
 
 \subsection{Why Payments Emerged as the Most Sensitive Flow}
 \label{sec:test_usability_payments}
 
-Payments concentrate multiple sources of friction that do not exist in simpler portal flows:
+The usability report showed that payment-related flows represented the most sensitive interaction area in the portal. Importantly, this should not be interpreted as evidence that the payment flow was unsuccessful overall. Rather, it shows that payments are the area where users are least tolerant of ambiguity and where small UX issues carry the highest practical cost.
+
+This is understandable for several reasons:
 \begin{itemize}
-  \item \textbf{High user anxiety and low tolerance for ambiguity.} Even small wording or state-related issues can lead to abandonment because users fear making a financial mistake.
+  \item \textbf{High user anxiety and low tolerance for ambiguity.} Even small wording or state-related issues can lead to hesitation because users fear making a financial mistake.
   \item \textbf{Interrupted journeys.} Redirects, external authentication, and provider-side processing introduce breaks in attention and context switching.
-  \item \textbf{Non-binary outcomes.} Unlike ordinary form submissions, payments often return intermediate states such as pending or processing, which require clear and resilient UI handling.
+  \item \textbf{Non-binary outcomes.} Unlike ordinary form submissions, payments often return intermediate states such as pending or processing, which require especially clear and resilient UI handling.
 \end{itemize}
 
-For these reasons, usability findings were particularly valuable in guiding the refinement of payment microcopy, state feedback, and the clarity of next steps. The main takeaway was not that payments were dysfunctional, but that they represent the flow where small UX issues carry the highest cost. This observation aligns with the implementation decisions described in Iteration~2, where payments were treated as stateful workflows with explicit status handling and recovery mechanisms designed to reduce ambiguity and prevent users from losing progress.
+The report reinforced this conclusion by revealing uncertainty in how some users interpreted payment setup and payment settings. In particular, confusion emerged around the relationship between completing an initial payment and saving or reusing a payment method afterward. Some users were uncertain whether a successful deposit had already concluded the process, or whether additional steps were still required to make the configuration valid for future payments. There was also ambiguity around whether introducing a new payment method automatically made it the default option.
+
+At the same time, this finding also has a positive side: the issue was not that users could not use the payment flow at all, but that the flow required stronger reassurance and clearer communication of state transitions. In other words, the usability challenge lay more in \emph{clarity and confidence} than in basic operability. This supports the implementation strategy described in Iteration~2, where payments were treated as stateful workflows with explicit status handling and recovery mechanisms.
+
+\subsection{Contribution of the Usability Report to Refinement}
+\label{sec:test_usability_impact}
+
+From a project perspective, the usability report was valuable because it transformed diffuse impressions into structured evidence. Instead of relying only on intuition or isolated comments, the team gained a more systematic understanding of which parts of the portal already performed well and which specific interaction points deserved refinement.
+
+From a dissertation perspective, the report strengthens two complementary conclusions. First, it validates that the portal’s general frontend direction was appropriate: users were able to understand the platform structure and move through the main tasks. Second, it shows that usability refinement in enterprise portals often depends on addressing highly localised points of friction, such as wording, state communication, discoverability of actions, and reassurance in sensitive workflows.
+
+This dual contribution is important. The report did not invalidate the implemented solution; rather, it confirmed its viability while helping identify where targeted improvements would deliver the greatest practical value.
 
 \section{Accessibility Verification as a Cross-Flow Quality Gate}
 \label{sec:test_accessibility}
 
-Finally, accessibility was treated as part of the portal’s overall correctness rather than as a separate compliance-only activity. After the design system and core components were standardised, key flows were validated using automated accessibility auditing tools:
+Accessibility was treated as part of the portal’s overall correctness rather than as a separate compliance-only activity. However, from Iteration~3 onward, accessibility verification became more systematic and was applied as a practical quality gate across implemented tasks and flows.
+
+This transition is important because Iteration~3 marked the point at which the design system, shared components, and token-based visual rules became stable enough for accessibility to be verified consistently across the product, rather than only in isolated screens.
+
+\subsection{Accessibility Validation from Iteration 3 Onward}
+\label{sec:test_accessibility_it3}
+
+From Iteration~3 onward, the portal’s tasks were no longer validated only in terms of functionality and visual behaviour. Each implemented flow also had to be checked from an accessibility perspective before being considered sufficiently stable.
+
+In practice, this means that accessibility became part of the normal validation routine for delivered work. New or updated tasks were checked to confirm that interaction remained operable through keyboard navigation, that focus visibility was preserved, that controls had meaningful labels and descriptions, and that responsive or dynamic states did not compromise usability for assistive or constrained interaction modes.
+
+This was especially relevant because the portal includes forms, tables, modals, tabs, responsive cards, payment flows, and multi-step onboarding journeys. These interaction patterns can easily accumulate accessibility problems when treated page by page, but become much more controllable when validation is applied systematically and shared components concentrate the relevant behaviour.
+
+\subsection{Automated Accessibility Auditing}
+\label{sec:test_accessibility_tools}
+
+After the design system and core components were standardised, key flows were validated using automated accessibility auditing tools:
 \begin{itemize}
   \item \textbf{WAVE (WebAIM)} for page-level inspection of semantic structure, form labelling, and common markup-level issues~\cite{webaim_wave}.
   \item \textbf{Silktide} for repeated scanning of common accessibility concerns, such as contrast consistency, missing labels, and structural patterns, and for regression detection over time~\cite{silktide_accessibility}.
 \end{itemize}
 
-These tools became especially effective once the portal adopted standardised tokens and shared components: contrast, minimum sizes, and labelling patterns were no longer decided page by page, so audits naturally reported fewer repeated baseline issues.
+These tools became especially effective once the portal adopted standardised tokens and shared components. Contrast, minimum sizes, and labelling patterns were no longer decided page by page, so audits naturally reported fewer repeated baseline issues. In other words, accessibility improvements increasingly became structural rather than reactive.
+
+\subsection{Manual Validation of Critical Interaction Paths}
+\label{sec:test_accessibility_manual}
+
+Automated checks were complemented by manual validation, especially in interaction-critical areas. This included verifying keyboard navigation, visible focus, modal behaviour, tab ordering, accessible names, and the readability of dynamic feedback in flows such as onboarding, payments, billing, and responsive views.
+
+This manual validation remained essential because many important accessibility aspects in the portal depend on interactive behaviour rather than on static markup alone. A page can pass an automated audit and still be difficult to use in practice if focus order is confusing, if dynamic content is not communicated clearly, or if important actions are hard to reach without a pointer.
 
 \subsection{Practical Benefits for Users with Reduced Capabilities}
 \label{sec:test_accessibility_benefits}
@@ -91,4 +177,12 @@ In summary, accessibility auditing complemented the functional and usability lay
 \section{Summary}
 \label{sec:test_summary}
 
-The portal’s validation approach combined continuous sprint-based functional QA, design conformance checks from the moment the UX system stabilised, and targeted usability and accessibility validation to capture risks that functional testing alone cannot reveal. This layered strategy ensured that defects were detected early, resolved efficiently, and that the portal matured not only in feature completeness but also in usability and inclusive operability.
+The portal’s validation approach combined continuous sprint-based functional QA, recurring client review moments, design conformance checks from the moment the UX system stabilised, and targeted usability and accessibility validation to capture risks that functional testing alone cannot reveal.
+
+This layered strategy ensured that defects were detected early, resolved efficiently, and that the portal matured not only in feature completeness but also in stakeholder alignment, usability, and inclusive operability. The usability findings were particularly valuable because they played a dual role: they confirmed that the overall direction of the portal was sound and understandable, while also identifying specific interaction points that required refinement, especially in payment-related flows.
+
+From a dissertation perspective, this validation also serves to demonstrate the central objective defined earlier in the document: to show that quality attributes such as accessibility, responsiveness, usability, and maintainability can be treated as structural concerns in the frontend development of large-scale operational portals, rather than as isolated late-stage corrections.
+
+The evidence collected throughout the project supports the claim that these qualities were integrated systematically into the solution rather than addressed only after functional delivery. This evidence includes repeated sprint validation, recurring client feedback, usability assessment, and accessibility verification across tasks and flows.
+
+In this sense, the evaluation presented in this chapter does not validate only individual features or isolated screens. It validates the broader frontend approach proposed in this dissertation, namely the combination of reusable components, design-system standardisation, iterative refinement, and continuous validation as a way of building a portal that is not only functionally correct, but also understandable, accessible, and sustainable as it evolves.

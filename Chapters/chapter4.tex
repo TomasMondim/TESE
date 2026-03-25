@@ -4,9 +4,9 @@
 \section{Overview and Chapter Structure}
 \label{sec:impl_overview}
 
-This chapter describes the implementation of the Self-Service Portal from an iterative perspective. Rather than presenting the platform as a single delivery, the goal is to document how the solution evolved across four iterations, highlighting (i) the technical decisions that enabled each milestone, (ii) the implementation details that shaped the frontend architecture, and (iii) the practical learnings and small investigations that sustained the work along the way.
+This chapter describes the implementation of the Self-Service Portal from an iterative perspective. Rather than presenting the platform as a single delivery, the goal is to document how the solution evolved across four iterations, highlighting (i) the technical decisions that enabled each milestone, (ii) the implementation details that shaped the frontend architecture, and (iii) the practical learnings and technical adjustments that sustained the work along the way.
 
-The implementation is therefore presented in chronological order, following the same sequence in which the product was built and validated with stakeholders. Each iteration introduced new capabilities while reinforcing the existing foundation. In parallel, recurring topics such as accessibility, responsive behaviour, UI consistency, and integration robustness were revisited continuously and improved incrementally.
+The implementation is therefore presented in chronological order, following the same general sequence in which the product was built and validated with stakeholders. Each iteration introduced new capabilities while reinforcing the existing foundation. In parallel, recurring topics such as accessibility, responsive behaviour, UI consistency, and integration robustness were revisited continuously and improved incrementally.
 
 Although the dissertation focuses on the frontend perspective, the onboarding experience depends on several external and infrastructural elements. For that reason, this chapter also includes the foundational configuration work required to make the end-to-end flow functional (e.g., identity and access management setup, email templates and account recovery flows), especially during the first iteration.
 
@@ -17,10 +17,69 @@ The platform was developed through incremental releases, where each iteration de
 
 Two user profiles strongly influenced implementation decisions: fleet managers and truck drivers. These users often interact with the portal in operational contexts (time pressure, mobile usage, interruptions, varying digital literacy). As a result, implementation priorities included clear step-by-step guidance, strong validation and feedback, resilient flows, and a consistently accessible interface across devices.
 
+\section{Implementation Roadmap by Iteration}
+\label{sec:impl_roadmap}
+
+Because the portal evolved across multiple iterations, this chapter is organised in the same way. However, the purpose of this structure is not simply chronological. Each iteration is used to frame a specific set of implementation themes that are most relevant to the dissertation: the creation of the initial platform foundation, the expansion into authenticated operational workflows, the consolidation of accessibility and design-system practices, and the refinement of responsiveness and usability.
+
+Figure~\ref{fig:implementation-iteration-roadmap} summarises this organisation and shows the main topics discussed in each stage.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.8cm and 0.6cm,
+  every node/.style={font=\small},
+  iter/.style={draw, rounded corners, fill=gray!10, text width=0.22\textwidth, align=center, minimum height=2.2cm},
+  >={Latex},
+  arrow/.style={->, thick}
+]
+
+\node[iter] (it1) {\textbf{Iteration 1}\\Onboarding foundation\\Platform bootstrap\\WSO2 setup and customisation};
+
+\node[iter, right=of it1] (it2) {\textbf{Iteration 2}\\Payment hardening\\First authenticated modules\\Operational workflows};
+
+\node[iter, right=of it2] (it3) {\textbf{Iteration 3}\\Accessibility hardening\\Design-system standardisation\\Shared component consolidation};
+
+\node[iter, right=of it3] (it4) {\textbf{Iteration 4}\\Responsive behaviour\\Usability refinement\\Final UX-oriented improvements};
+
+\draw[arrow] (it1) -- (it2);
+\draw[arrow] (it2) -- (it3);
+\draw[arrow] (it3) -- (it4);
+
+\end{tikzpicture}
+\caption[Implementation roadmap by iteration]{Roadmap of the implementation chapter, showing the main themes discussed in each iteration.}
+\label{fig:implementation-iteration-roadmap}
+\end{figure}
+
 \section{Iteration 1: Onboarding Foundation and Platform Bootstrap}
 \label{sec:impl_it1}
 
+This iteration is presented through four main themes: platform bootstrap, identity-layer configuration, authentication and lifecycle customisation, and the implementation of the onboarding baseline itself.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.4cm,
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners, fill=gray!10, text width=0.22\textwidth, align=center, minimum height=1cm},
+  >={Latex},
+  arrow/.style={->, thick}
+]
+\node[box] (a) {Platform bootstrap};
+\node[box, right=of a] (b) {WSO2 configuration};
+\node[box, right=of b] (c) {Authentication customisation};
+\node[box, right=of c] (d) {Onboarding baseline};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\caption[Iteration 1 roadmap]{Main implementation themes discussed in Iteration~1.}
+\label{fig:it1-roadmap}
+\end{figure}
+
 \subsection{Objectives}
+
 Iteration~1 established the first functional baseline of the product. The main goal was to deliver an initial onboarding flow that could be executed end-to-end, validating both the user journey and the technical approach on the frontend. At the same time, this iteration laid the structural foundations of the portal (routing, layout, component baseline, and integration conventions), enabling later authenticated experiences to evolve on top of a stable base.
 
 \subsection{Initial Bootstrapping Process}
@@ -31,7 +90,7 @@ Before feature work could progress, the project required an initial bootstrappin
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Chapters/Figures/iniciacao.png}
-\caption{Initial bootstrapping process: operator/environment configuration, WSO2 Identity Server setup, customised authentication experience, and integration into the Portal.}
+\caption[Initial bootstrapping process]{Initial bootstrapping process: operator/environment configuration, WSO2 Identity Server setup, customised authentication experience, and integration into the Portal.}
 \label{fig:init_process}
 \end{figure}
 
@@ -74,7 +133,7 @@ At an architectural level, this console acts as a \emph{control plane} where the
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Chapters/Figures/wso2geral.png}
-\caption{WSO2 Identity Server Management Console overview used during Iteration~1 to configure the identity layer for the portal.}
+\caption[WSO2 Identity Server Management Console overview]{WSO2 Identity Server Management Console overview used during Iteration~1 to configure the identity layer for the portal.}
 \label{fig:wso2_console_overview}
 \end{figure}
 
@@ -93,7 +152,7 @@ In practice, the Iteration~1 setup focused on a small set of console areas that 
 \begin{figure}[H]
 \centering
 \includegraphics[height=0.45\textheight]{Chapters/Figures/wso2tabela.png}
-\caption{Management Console navigation areas used during the initial setup, including Service Providers, Claims, and User/Role management.}
+\caption[WSO2 Management Console navigation areas]{Management Console navigation areas used during the initial setup, including Service Providers, Claims, and User/Role management.}
 \label{fig:wso2_console_menu}
 \end{figure}
 
@@ -106,7 +165,7 @@ Because the portal is a browser-based application, the integration follows a \em
 
 Importantly, the configuration is not isolated to the identity layer: the resulting parameters are propagated into the portal runtime configuration (e.g., a \texttt{config.json} loaded at runtime), enabling environment portability and simpler rotation of environment-specific values.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Runtime configuration propagated from the WSO2 service provider setup to the portal.}, label={lst:wso2-runtime-config}]
 {
   "wso2URL": "https://<idp-host>",
   "wso2ClientID": "<oauth-client-id-from-service-provider>",
@@ -122,7 +181,7 @@ Because the portal must initialise user context immediately after authentication
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Chapters/Figures/claims.png}
-\caption{Claim configuration for the Service Provider, selecting the identity attributes included in issued tokens.}
+\caption[Service provider claim configuration]{Claim configuration for the Service Provider, selecting the identity attributes included in issued tokens.}
 \label{fig:wso2_claims_config}
 \end{figure}
 
@@ -136,9 +195,9 @@ In this project, the frontend relied on a minimal subset of identity attributes:
 \subsubsection{Persisting Language Preference via Adaptive Script}
 \label{sec:impl_it1_wso2_language_script}
 
-A practical requirement of the onboarding baseline was ensuring that the language chosen during authentication is persisted and later retrievable by the portal. This was achieved by adding an \emph{adaptive authentication script} at the Service Provider level. The script runs after a successful login step and writes the selected language (passed as a request parameter, e.g., \texttt{selectedLanguage}) into the \texttt{preferredLanguage} claim~\cite{wso2_adaptive_auth_js_api}.
+A practical requirement of the onboarding baseline was ensuring that the language chosen during authentication is persisted and later retrievable by the portal. This was achieved by adding an \emph{adaptive authentication script} at the Service Provider level. The script runs after a successful login step and writes the selected language (passed as a request parameter, e.g., \texttt{selectedLanguage}) into the preferred language claim~\cite{wso2_adaptive_auth_js_api}.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Adaptive authentication script used to persist the selected language in the preferred language claim.}, label={lst:wso2-language-script}]
 var languageClaimUri = 'http://wso2.org/claims/preferredLanguage';
 
 function onLoginRequest(context) {
@@ -158,14 +217,14 @@ function onLoginRequest(context) {
 }
 \end{lstlisting}
 
-This bridges the boundary between the identity experience and the portal runtime: after login, language preference becomes part of the identity profile and is then available to the portal through the token (via the claim configuration above).
+This creates a bridge between the identity experience and the portal runtime: after login, language preference becomes part of the identity profile and is then available to the portal through the token.
 
 The user-facing language selector was introduced in the customised authentication UI (Figure~\ref{fig:wso2_language_ui}), and its selected value is propagated through the login request so that it can be stored and reused.
 
 \begin{figure}[H]
 \centering
 \includegraphics[height=0.38\textheight]{Chapters/Figures/linguagem.png}
-\caption{Language selection in the customised authentication UI, aligned with the portal experience and used to initialise \texttt{preferredLanguage}.}
+\caption[Language selection in the authentication UI]{Language selection in the customised authentication UI, aligned with the portal experience and used to initialise preferredLanguage.}
 \label{fig:wso2_language_ui}
 \end{figure}
 
@@ -174,16 +233,7 @@ The user-facing language selector was introduced in the customised authenticatio
 
 On the portal side, authentication requests are constructed using runtime configuration populated from the Service Provider setup (IdP base URL, client identifier, and redirect URL). The implemented approach uses the authorization code flow with PKCE: the portal generates a \texttt{code\_verifier}, derives a \texttt{code\_challenge} (S256), includes it in the authorization request, and later exchanges the received authorization code at the token endpoint, providing the \texttt{code\_verifier}~\cite{wso2_oauth_clients}.
 
-\begin{lstlisting}[language=JavaScript]
-const authorizeUrl =
-  `${config.wso2URL}/oauth2/authorize?response_type=code&scope=openid` +
-  `&client_id=${config.wso2ClientID}` +
-  `&redirect_uri=${config.wso2RedirectURL}/register` +
-  `&code_challenge=${codeChallenge}` +
-  `&code_challenge_method=S256`;
-
-window.location.href = authorizeUrl;
-\end{lstlisting}
+Although the exact URL construction is straightforward, the important frontend decision here was to keep the request entirely configuration-driven. This reduced environment coupling and made the authentication entry point portable across deployments without changing application code.
 
 \subsubsection{Security Baseline in the Console: Password and Lockout Policies}
 \label{sec:impl_it1_wso2_security}
@@ -193,7 +243,7 @@ Beyond integration correctness, the onboarding baseline also required configurin
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Chapters/Figures/passwordpolicies.png}
-\caption{Password policy configuration in WSO2 IS used to enforce baseline password constraints for onboarding accounts.}
+\caption[WSO2 password policy configuration]{Password policy configuration in WSO2 IS used to enforce baseline password constraints for onboarding accounts.}
 \label{fig:wso2_password_policies}
 \end{figure}
 
@@ -204,7 +254,7 @@ Additionally, account protection controls were configured for login-attempt secu
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Chapters/Figures/seguranca.png}
-\caption{Login attempts and account lock configuration in WSO2 IS, used as part of the Iteration~1 security baseline.}
+\caption[WSO2 login attempts and account lock configuration]{Login attempts and account lock configuration in WSO2 IS, used as part of the Iteration~1 security baseline.}
 \label{fig:wso2_lockout}
 \end{figure}
 
@@ -219,19 +269,14 @@ From a user-experience perspective, leaving these pages with default styling wou
 
 For these reasons, Iteration~1 included a dedicated effort to customise the WSO2 authentication UI so that identity-related screens were visually and behaviourally aligned with the portal design system. This was treated as a first-class onboarding dependency, because users encounter identity screens before they reach the portal’s core functionality.
 
-At a technical level, this meant editing JSP templates and associated static assets (CSS/JS), introducing portal branding and design-system components (layout, typography, button hierarchy, spacing), and ensuring the rendered markup preserves accessibility conventions already adopted in the portal in line with WCAG requirements~\cite{wcag21}. The excerpt below illustrates the type of integration performed in these pages, where a portal-specific stylesheet is loaded to align identity screens with the portal UI.
-
-\begin{lstlisting}
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../authenticationendpoint/css/ssp_login.css">
-\end{lstlisting}
+At a technical level, this meant editing JSP templates and associated static assets (CSS/JS), introducing portal branding and design-system components (layout, typography, button hierarchy, spacing), and ensuring the rendered markup preserves accessibility conventions already adopted in the portal in line with WCAG requirements~\cite{wcag21}. In practice, this customisation included loading portal-aligned stylesheets, restructuring key page areas, and ensuring that login and registration screens no longer felt detached from the rest of the product experience.
 
 To reduce onboarding friction introduced by stronger password constraints, the registration UI was complemented with a real-time checklist that mirrors the configured rules (e.g., length range and character requirements). As users type, each requirement is validated immediately and the corresponding indicator updates, making the policy transparent and reducing trial-and-error during account creation. This is particularly relevant in operational self-service contexts, where users may register under time pressure and interruptions; therefore, the implementation aimed to balance security enforcement at the identity layer with clear and immediate feedback in the user interface.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.55\textwidth]{Chapters/Figures/policies.png}
-\caption{Real-time password policy checklist during registration, providing immediate feedback for each requirement while keeping server-side enforcement in WSO2 IS.}
+\caption[Real-time password policy checklist]{Real-time password policy checklist during registration, providing immediate feedback for each requirement while keeping server-side enforcement in WSO2 IS.}
 \label{fig:password_policy_checklist}
 \end{figure}
 
@@ -247,14 +292,14 @@ Figure~\ref{fig:wso2_emails_dropdown} shows the set of email templates available
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.80\textwidth]{Chapters/Figures/emails2.png}
-\caption{WSO2 IS email template selection used to customise lifecycle communications (activation, confirmation, recovery, unlock, etc.).}
+\caption[WSO2 email template selection]{WSO2 IS email template selection used to customise lifecycle communications (activation, confirmation, recovery, unlock, etc.).}
 \label{fig:wso2_emails_dropdown}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Chapters/Figures/emails1.png}
-\caption{Email template editing surface in WSO2 IS, used to align lifecycle communications with portal branding and layout conventions.}
+\caption[WSO2 email template editing surface]{Email template editing surface in WSO2 IS, used to align lifecycle communications with portal branding and layout conventions.}
 \label{fig:wso2_email_html}
 \end{figure}
 
@@ -285,7 +330,7 @@ The Customer Info step establishes the account identity and communication baseli
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/customerinfo.png}
-\caption{Customer Info step: baseline collection of account, contact, and address attributes with consistent form structure and validation patterns.}
+\caption[Customer Info step]{Customer Info step: baseline collection of account, contact, and address attributes with consistent form structure and validation patterns.}
 \label{fig:it1_customerinfo}
 \end{figure}
 
@@ -297,13 +342,13 @@ The Vehicle Info step collects vehicle data required for service activation and 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/vehicleinfo.png}
-\caption{Vehicle Info step: vehicle identification and OBU delivery configuration, structured to support later extension (e.g., multiple vehicles and delivery options).}
+\caption[Vehicle Info step]{Vehicle Info step: vehicle identification and OBU delivery configuration, structured to support later extension (e.g., multiple vehicles and delivery options).}
 \label{fig:it1_vehicleinfo}
 \end{figure}
 
-From an implementation perspective, two aspects were established early: (i) progression gating to prevent incomplete onboarding state, and (ii) persistence of delivery-related configuration before moving to the next step. The following excerpt illustrates the gating logic used to enable the \emph{Continue} action only when a valid and stable state exists (at least one vehicle is registered, no ongoing edit/add operation is active, and the OBU delivery information is complete when required):
+From an implementation perspective, two aspects were established early: (i) progression gating to prevent incomplete onboarding state, and (ii) persistence of delivery-related configuration before moving to the next step. The following excerpt illustrates the gating logic used to enable the \emph{Continue} action only when a valid and stable state exists.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Validation logic used to enable progression from the Vehicle Info step only when the onboarding state is complete and stable.}, label={lst:vehicle-info-button-gating}]
 isDisabledButton(): boolean {
   if (this.vehiclesAdded.length === 0 || this.showVehicleForm || this.vehicleToEdit) {
     return true;
@@ -319,25 +364,7 @@ isDisabledButton(): boolean {
 }
 \end{lstlisting}
 
-Once the step is considered complete, the delivery configuration is persisted into the onboarding state and the step progression is updated explicitly. This ensures that the onboarding flow can be resumed reliably and that subsequent steps can depend on a consistent representation of the vehicle and delivery configuration.
-
-\begin{lstlisting}[language=JavaScript]
-onSubmit() {
-  if (this.vehiclesAdded.length >= 1 && !this.isDisabledButton()) {
-    this.storeVehicleOBUDeliveryMethod();
-    this.stepStateService.setCompleted('VEHICLE_INFO');
-    this.stepStateService.setActive('CONFIRMATION');
-  }
-}
-
-storeVehicleOBUDeliveryMethod() {
-  const localStorageValue = localStorage.getItem(LOCAL_STORAGE_KEY() as string);
-  let updatedOnboardingForm: any = localStorageValue ? JSON.parse(localStorageValue) : {};
-
-  updatedOnboardingForm = { ...updatedOnboardingForm, deliveryMethod: this.obuDeliveryMethod };
-  localStorage.setItem(LOCAL_STORAGE_KEY() as string, JSON.stringify(updatedOnboardingForm));
-}
-\end{lstlisting}
+Once the step is considered complete, the delivery configuration is stored in the onboarding state and the next active step is updated explicitly. This was especially important because the onboarding journey had to remain resumable in interruption-prone contexts, without forcing users to repeat already completed work.
 
 \subsubsection{Step 3: Tolling Method}
 \label{sec:impl_it1_step_tolling}
@@ -347,25 +374,15 @@ This step introduces the business model decision point (postpaid vs prepaid) and
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/tollingmethod.png}
-\caption{Tolling Method step: prepaid vs postpaid choice and prepaid initial configuration (deposit/top-up parameters).}
+\caption[Tolling Method step]{Tolling Method step: prepaid vs postpaid choice and prepaid initial configuration (deposit/top-up parameters).}
 \label{fig:it1_tollingmethod}
 \end{figure}
 
-From an implementation perspective, this step was designed using a progressive disclosure strategy: the UI only reveals payment configuration after the user explicitly selects an account/payment method. This avoids presenting irrelevant fields too early and reduces error-prone interactions during the decision phase. Concretely, the step is structured as a composition of specialised subcomponents (\texttt{payment-account}, \texttt{payment-form}, \texttt{deposit}, and \texttt{topup}), where the selected account type drives conditional rendering.
+From an implementation perspective, this step was designed using a progressive disclosure strategy: the UI only reveals payment configuration after the user explicitly selects an account/payment method. This avoids presenting irrelevant fields too early and reduces error-prone interactions during the decision phase. Concretely, the step was implemented as a composition of specialised subcomponents (e.g., payment-account selection, payment form, deposit, and top-up sections), where the selected account type drives conditional rendering.
 
-\begin{verbatim}
-<payment-account (AccountMethodSelect)="onPaymentAccountMethod($event)"></payment-account>
+To ensure that the user can only proceed with a coherent configuration, the Continue action is gated by a combination of local completeness checks and backend-aligned validation. In practice, the step submits a validation payload linked to the tolling information context and maps returned field errors into the Angular form state, guaranteeing consistency between frontend rules and operational constraints enforced server-side.
 
-<payment-form [hidden]="!showPaymentMethod" ... ></payment-form>
-
-<app-deposit [hidden]="!showPaymentMethod" ... ></app-deposit>
-
-<app-topup [hidden]="!(showPaymentMethod && (paymentType$ | async) === 'PRE_PAID')" ... ></app-topup>
-\end{verbatim}
-
-To ensure that the user can only proceed with a coherent configuration, the Continue action is gated by a combination of (i) local completeness checks (e.g., required fields and step-specific constraints) and (ii) backend-aligned validation. In practice, the step submits a validation payload (\texttt{validationContext = 'TOLLING\_INFO'}) and maps returned field errors into the Angular form state, guaranteeing consistency between frontend rules and operational constraints enforced server-side. This approach reduces scenarios where an apparently valid client-side configuration would be rejected later in the workflow, improving the predictability of the onboarding journey.
-
-Finally, the selected payment configuration is stored in a persistent step state (local storage), allowing the onboarding flow to be resumed without losing user inputs. This was particularly relevant in Iteration~1 because the onboarding is executed in real-world settings where interruptions are common (e.g., mobile usage, context switching), and preserving progress avoids forcing users to repeat financially sensitive decisions.
+Finally, the selected payment configuration is stored in persistent onboarding state, allowing the flow to be resumed without losing user inputs. This was particularly relevant in Iteration~1 because the onboarding is executed in real-world settings where interruptions are common (e.g., mobile usage and context switching).
 
 \subsubsection{Step 4: Summary}
 \label{sec:impl_it1_step_summary}
@@ -374,17 +391,11 @@ The Summary step acts as a checkpoint before triggering payment and account acti
 
 Beyond being a visual recap, the step was implemented as a structured \emph{review-and-commit} screen. The interface renders each onboarding block independently (registration email, customer information, vehicles summary, OBU delivery method, and payment summary), while preserving conditional logic for relevant variants (e.g., business fields only when the account type is business, and delivery details varying by delivery method). This modular structure reduces duplication and supports extensibility as new onboarding variants are introduced in later iterations.
 
-A particularly important aspect of this step is the ability to correct information without restarting the journey. Each block exposes a dedicated \textit{Edit} action that reactivates the corresponding step through the step state mechanism, preserving the current onboarding state and optionally navigating to a specific section (e.g., the OBU delivery block). This supports user control and error prevention in a domain where mistakes may carry operational and financial impact~\cite{nielsen1994,iso9241_210}.
+A particularly important aspect of this step is the ability to correct information without restarting the journey. Each block exposes a dedicated \textit{Edit} action that reactivates the corresponding step through the step state mechanism, preserving the current onboarding state and optionally navigating to a specific section. This supports user control and error prevention in a domain where mistakes may carry operational and financial impact~\cite{nielsen1994,iso9241_210}.
 
-\begin{lstlisting}[language=JavaScript]
-openEdit = (panel: keyof AppState, navigateTo?: string) => {
-  this.stepStateService.setActive(panel, navigateTo);
-}
-\end{lstlisting}
+In addition, the confirmation stage introduces explicit consent gates for legal and customer conditions. Rather than allowing immediate acceptance, the implementation requires the terms content to be consumed before enabling the acceptance flag. This balances compliance and trust with usability, making consent more deliberate while keeping the interaction predictable and auditable.
 
-In addition, the confirmation stage introduces explicit consent gates for legal and customer conditions. Rather than allowing immediate acceptance, the implementation requires the terms content to be consumed (scroll-to-end) before enabling the acceptance flag. This design choice balances compliance and trust with usability: it makes consent more deliberate while keeping the interaction predictable and auditable.
-
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Consent form setup and scroll-gated activation of terms acceptance in the Summary step.}, label={lst:summary-consent-gating}]
 this.termsAndConditionsForm = this.formBuilder.group({
   acceptTermsAndConditions: [false, Validators.required],
   acceptTermsAndConditionsScroll: [false, Validators.required],
@@ -404,7 +415,7 @@ Given the number of steps in the onboarding flow, the Summary screen was deliber
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/summary.png}
-\caption{Summary step: consolidated review of onboarding data with edit affordances to reduce errors before confirmation and payment.}
+\caption[Summary step]{Summary step: consolidated review of onboarding data with edit affordances to reduce errors before confirmation and payment.}
 \label{fig:it1_summary}
 \end{figure}
 
@@ -416,14 +427,14 @@ In prepaid onboarding, the payment phase is a prerequisite for service activatio
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/depositpayment.png}
-\caption{Prepaid payment step (deposit): baseline payment method selection surface and presentation of deposit requirements.}
+\caption[Prepaid deposit payment step]{Prepaid payment step (deposit): baseline payment method selection surface and presentation of deposit requirements.}
 \label{fig:it1_depositpayment}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/topuppayment.png}
-\caption{Prepaid payment step (top-up): baseline method selection and payment initiation structure for the initial balance top-up.}
+\caption[Prepaid top-up payment step]{Prepaid payment step (top-up): baseline method selection and payment initiation structure for the initial balance top-up.}
 \label{fig:it1_topuppayment}
 \end{figure}
 
@@ -432,17 +443,43 @@ While these steps were functional in Iteration~1, payment processing introduces 
 \section{Iteration 2: Prepaid Onboarding and First Authenticated Capabilities}
 \label{sec:impl_it2}
 
+Iteration~2 marks the transition from the onboarding baseline to a broader operational portal. The discussion in this section focuses on payment hardening and on the first major authenticated areas that illustrate how the platform expanded into a complete self-service environment.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.35cm,
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners, fill=gray!10, text width=0.18\textwidth, align=center, minimum height=1cm},
+  >={Latex},
+  arrow/.style={->, thick}
+]
+\node[box] (a) {Payment hardening};
+\node[box, right=of a] (b) {Dashboard and billing};
+\node[box, right=of b] (c) {Contracts, trips, vehicles/OBUs};
+\node[box, right=of c] (d) {Payments and exception flows};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\caption[Iteration 2 roadmap]{Main implementation themes discussed in Iteration~2.}
+\label{fig:it2-roadmap}
+\end{figure}
+
 \subsection{Onboarding Payments: Provider-Orchestrated Flow and Method Reuse}
 \label{sec:impl_it2_payments}
 
 A major focus of Iteration~2 was hardening the payment journey introduced in Iteration~1 (deposit and initial top-up), turning it into an execution-ready workflow. Rather than treating payment as a simple form submission, the frontend orchestrates a regulated and interruption-prone process: initiating a transaction, rendering a provider-hosted payment UI, resuming state after redirects or embedded flows, and handling outcomes such as \textit{success}, \textit{failure}, and \textit{pending}.
 
 \subsubsection{Design rationale: keeping sensitive data outside the portal surface}
+
 A central frontend decision was to avoid collecting payment credentials directly in the portal. Instead, the portal initiates a transaction and delegates the payment interaction to provider-hosted UIs (embedded or redirected), reducing the exposure of sensitive authentication data within the application layer. From a long-term maintenance perspective, this choice also reduces the “blast radius” of future changes: when payment requirements evolve (new SCA flows, new methods, provider-side UI changes), the portal code remains focused on orchestration rather than credential handling. This approach aligns with PCI DSS scoping practices for e-commerce payment integrations and SAQ eligibility considerations~\cite{pci_ssc_pci_dss_standard,pci_ssc_saqs_401_bulletin}.
 
 In practical terms, this shaped the frontend responsibilities into three explicit tasks: (i) create a payment context, (ii) embed or redirect to the provider UI, and (iii) resume onboarding once the provider returns a status.
 
 \subsubsection{Frontend architecture: orchestration component + provider adapter}
+
 To keep the onboarding code maintainable under multiple payment methods, responsibilities were split between:
 \begin{itemize}
     \item \textbf{Step orchestration (onboarding):} components such as \texttt{DepositPaymentComponent} decide \emph{when} to create a payment, \emph{which} method is selected, and \emph{what} must be stored for resumption (e.g., payment UUID and transaction type).
@@ -453,7 +490,7 @@ This separation was intentional for future iterations: it allows payment methods
 
 The adapter uses a code-based extraction pattern (reading values from \texttt{paymentDetails} by \texttt{code}). This keeps the UI resilient to provider payload evolution: if the provider adds fields or changes ordering, the extraction remains stable.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Provider adapter logic used to interpret payment details and select the appropriate execution path.}, label={lst:payment-provider-adapter}]
 this.paymentMethod = getValueByCode(paymentDetails, 'PAYMENT_METHOD_LIST');
 
 if (this.paymentMethod === 'BANK_TRANSFER') {
@@ -466,22 +503,11 @@ if (this.paymentMethod === 'BANK_TRANSFER') {
 \end{lstlisting}
 
 \subsubsection{Payment initiation: explicit transaction semantics (DEPOSIT vs TOPUP vs SAVE)}
-A design choice in Iteration~2 was to model payment initiation with explicit \emph{transaction semantics} instead of ad hoc “payment screens”. In practice, the onboarding steps trigger different transaction intents (deposit, top-up, and later saving a method), and those intents affect downstream behaviour (status interpretation, required fields, and post-payment transitions). By encoding this explicitly (e.g., \texttt{transactionType: 'DEPOSIT'}), future changes remain local: if a new method requires extra metadata, the builder payload can be extended for that transaction type without destabilising the entire onboarding flow.
 
-\begin{lstlisting}[language=JavaScript]
-const params = {
-  amount,
-  paymentMethodList: method,
-  transactionType: 'DEPOSIT',
-  accountType: ...,
-  licensePlateNumber: platesStr
-};
-
-const paymentPayload = this.paymentBuilderService.buildPaymentPayload(params);
-this.paymentService.createPayment(paymentPayload) ...
-\end{lstlisting}
+A design choice in Iteration~2 was to model payment initiation with explicit \emph{transaction semantics} instead of ad hoc “payment screens”. In practice, the onboarding steps trigger different transaction intents (deposit, top-up, and later saving a method), and those intents affect downstream behaviour (status interpretation, required fields, and post-payment transitions). By encoding this explicitly, future changes remain local: if a new method requires extra metadata, the builder payload can be extended for that transaction type without destabilising the overall onboarding flow.
 
 \subsubsection{Payment state handling: resilient progression across interruptions}
+
 Payment was treated as a stateful workflow. This was essential because users can be interrupted by mobile context switches, external authentication steps, or provider-side processing. The adopted strategy was to persist the minimum identifiers required to recover progress and re-check status after returning.
 
 Concretely, when a payment is created, the portal stores a \texttt{paymentUUID} in onboarding state (local storage) and uses it to query status on page re-entry. This supports:
@@ -493,7 +519,7 @@ Concretely, when a payment is created, the portal stores a \texttt{paymentUUID} 
 
 In this project, \texttt{PENDING} represents a provider-accepted transaction awaiting settlement confirmation; therefore, progression is allowed while reconciliation continues asynchronously.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Payment status revalidation after returning from the provider-hosted payment flow.}, label={lst:payment-status-revalidation}]
 const uuid = onboardingData?.paymentDetails?.deposit?.paymentUUID;
 return this.paymentService.getPaymentStatus(uuid).pipe(
   map(res => ({
@@ -505,11 +531,13 @@ return this.paymentService.getPaymentStatus(uuid).pipe(
 \end{lstlisting}
 
 \subsubsection{Saving payment methods: convenience without storing credentials}
+
 Another Iteration~2 deliverable was enabling payment method reuse. The motivation is operational: prepaid users often perform recurring top-ups, and repeated method entry increases friction and abandonment. However, raw credentials are not persisted; instead, provider-side registration is triggered and only the non-sensitive references needed for reuse later are stored. This aligns with PCI DSS principles around minimising the footprint of payment data handling and treating the provider as the custody boundary for sensitive payment information~\cite{pci_ssc_pci_dss_standard,pci_ssc_saq_a_updates_2025}.
 
 Implementation-wise, method saving was modelled as a distinct transaction type (e.g., \texttt{SAVE}), so it has its own lifecycle and does not interfere with deposit or top-up logic. This keeps “paying” and “registering a method” as separate concerns, even if both rely on the same provider UI.
 
 \subsubsection{Why this mattered beyond onboarding}
+
 This payment architecture was not a one-off onboarding feature. It became the baseline for later authenticated operations such as top-ups, invoice payments, payment history, and method management. By building around (i) provider-hosted execution, (ii) explicit transaction semantics, and (iii) minimal persisted identifiers, the portal became more resilient to redirects, delays, and repeated usage patterns typical in tolling operations.
 
 \subsection{Dashboard: First Landing Page and Operational Overview}
@@ -520,31 +548,32 @@ After authentication, the Dashboard was designed as the portal’s primary landi
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{Chapters/Figures/dashboard.png}
-\caption{Authenticated dashboard: quick actions, contracts/vehicles counts, operational lists (balances/invoices, bulk upload), and support entry points.}
+\caption[Authenticated dashboard]{Authenticated dashboard: quick actions, contracts/vehicles counts, operational lists (balances/invoices, bulk upload), and support entry points.}
 \label{fig:portal_dashboard}
 \end{figure}
 
 \subsubsection{Information hierarchy and quick actions}
+
 The top section combines a personalised greeting and \emph{quick action cards}. These were implemented as a data-driven list of action definitions, so the dashboard can evolve without repeated template work. This is a maintainability choice: adding or reordering high-frequency actions becomes a configuration change rather than a layout rewrite.
 
 \subsubsection{KPI-style overview: contracts and vehicles/OBUs}
-A second layer provides compact counters (contracts by status, vehicles, and OBUs totals). This makes account health scannable without forcing users into data-heavy pages. Aggregated counters (\texttt{allCounts}) and small helpers for totals were used, keeping rendering fast and avoiding heavy tables for information that is mostly used for orientation.
+
+A second layer provides compact counters (contracts by status, vehicles, and OBUs totals). This makes account health scannable without forcing users into data-heavy pages. Aggregated counters and small helpers for totals were used, keeping rendering fast and avoiding heavy tables for information that is mostly used for orientation.
 
 \subsubsection{Contextual lists driven by account type}
+
 To keep the dashboard relevant and reduce clutter, the main list panel depends on the billing model: prepaid accounts see contract balances, whereas postpaid accounts see unpaid invoices. This is an explicit progressive disclosure choice, showing what matters \emph{now} for the current account context~\cite{springerwhittaker2020}.
 
-\begin{verbatim}
-<app-custom-list *ngIf="accountType === 'PRE_PAID'" ...></app-custom-list>
-<app-custom-list *ngIf="accountType !== 'PRE_PAID'" ...></app-custom-list>
-\end{verbatim}
-
 \subsubsection{Bulk upload status and error recovery}
+
 Bulk upload is a high-impact workflow for fleets, so its status was surfaced directly on the dashboard. For failure cases, an error-inspection modal listing failure reasons was added, allowing users to understand what went wrong without leaving their current context. This reduces disruption and supports faster recovery.
 
 \subsubsection{Support and policy links as part of operational usability}
+
 Support entry points (FAQ link and case creation) and service agreement links were placed on the landing page. This reduces search effort and supports user trust and transparency, especially in flows with financial and contractual implications~\cite{iso9241_210,nielsen1994}.
 
 \subsubsection{Structural and accessibility considerations}
+
 The dashboard was implemented using shared layout and interaction components, which helped preserve consistency across sections and simplified later refinements. Accessibility was supported through semantic structure (a single main region), consistent i18n labelling, and reuse of shared components such as lists, buttons, and icons, which centralised interaction behaviour and recurrent fixes across the portal.
 
 \subsubsection{Billing Documents: Statements and Invoices}
@@ -555,39 +584,31 @@ After onboarding, billing becomes a recurring user journey: locating a document,
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/statements.png}
-\caption{Statements view (prepaid): document list with date filtering and download/dispute actions.}
+\caption[Statements view]{Statements view (prepaid): document list with date filtering and download/dispute actions.}
 \label{fig:it2_statements}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/invoices.png}
-\caption{Invoices view (postpaid): document list including payment status and pay/download/dispute actions.}
+\caption[Invoices view]{Invoices view (postpaid): document list including payment status and pay/download/dispute actions.}
 \label{fig:it2_invoices}
 \end{figure}
 
 \paragraph{Single component, account-driven behaviour.}
+
 Billing was intentionally implemented as a single component whose mode depends on \texttt{paymentOptionCode}. This keeps the UX consistent (same filters, pagination, and export patterns) and simplifies future evolution.
 
-\begin{lstlisting}[language=JavaScript]
-setBillingType() {
-  const accountType = customer?.accountsDetails[0]?.paymentOptionCode;
-  this.billingType = accountType === 'PRE_PAID' ? 'statements' : 'invoices';
-}
-\end{lstlisting}
-
 \paragraph{Adaptive representation across devices.}
+
 Because billing lists are information-dense, the implementation already separated data and query logic from visual representation, allowing the same page to support different device contexts without duplicating the underlying behaviour. This initial direction was later generalised and refined across the portal in Iteration~4.
 
-\begin{verbatim}
-<app-responsive-list *ngIf="!mediaService.desktop" ...></app-responsive-list>
-<app-custom-table *ngIf="mediaService.desktop" ...></app-custom-table>
-\end{verbatim}
-
 \paragraph{Findability through constrained filtering and export.}
+
 To match operational usage (searching within a recent timeframe), both views expose a date-range filter with a bounded window and CSV export. The same column metadata was reused for rendering and export, avoiding inconsistent exports when UI columns evolve.
 
 \paragraph{Action model: predictable next steps with minimal clutter.}
+
 Instead of cluttering each row with buttons, actions are exposed through an action column. The action set is document-type aware:
 \begin{itemize}
   \item \textbf{Statements:} download and dispute (and credit notes as related documents).
@@ -596,28 +617,9 @@ Instead of cluttering each row with buttons, actions are exposed through an acti
 
 For invoices, the “Pay” action prepares a minimal context and navigates to the payment route, keeping the list page focused on browsing and selection.
 
-\begin{lstlisting}[language=JavaScript]
-{
-  label: 'BILLING.INVOICES.ACTIONS.PAY',
-  show: (row) => row.status === 'NOT_PAID' && row.documentCode === 'INVOICE',
-  command: (row) => {
-    localStorage.setItem('billingData', JSON.stringify({ amount: row.amountNumber, selectedDocument: {...} }));
-    this.router.navigate(['/portal/home/billing/pay'], { queryParams: { invoiceId: row.documentId, documentUUID: row.documentUUID } });
-  }
-}
-\end{lstlisting}
-
 \paragraph{Returning from payment: resilient feedback and idempotent UI.}
-Because payments may involve redirects and asynchronous confirmation, the billing page supports resumption after return: read the \texttt{uuid}, check status, show feedback, refresh data, and remove query parameters to avoid duplicate notifications.
 
-\begin{lstlisting}[language=JavaScript]
-if (paymentUUID) {
-  this.paymentService.getPaymentStatus(paymentUUID).subscribe(res => {
-    if (res.status === 'SETTLED' || res.status === 'PENDING') { ...refresh... }
-    this.location.replaceState(this.location.path().split('?')[0]);
-  });
-}
-\end{lstlisting}
+Because payments may involve redirects and asynchronous confirmation, the billing page supports resumption after return: read the transaction identifier, check status, show feedback, refresh data, and remove query parameters to avoid duplicate notifications.
 
 Overall, billing was designed around two constraints typical in tolling portals: \emph{high-frequency consultation} and \emph{actionability}. The outcome is a consistent implementation that adapts to prepaid and postpaid flows without duplicating pages, making future changes cheaper and less error-prone.
 
@@ -629,27 +631,23 @@ The Contracts page is the operational hub where fleet users review subscriptions
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{Chapters/Figures/contracts.png}
-\caption{Contracts page: contract list with filters/export, quick actions, and contextual row actions (e.g., top-up, assign/unassign OBU, terminate).}
+\caption[Contracts page]{Contracts page: contract list with filters/export, quick actions, and contextual row actions (e.g., top-up, assign/unassign OBU, terminate).}
 \label{fig:it2_contracts}
 \end{figure}
 
 \paragraph{Two-level actions: global entry points vs row-level operations.}
+
 Global actions (Add Contract and Bulk Upload) were separated from row-level operations to preserve scanability. Users can quickly orient themselves in the list while still having the operational actions close to the contract they affect.
 
-\paragraph{Permission-aware UI (\texttt{allowedOperations}) as a first-class pattern.}
+\paragraph{Permission-aware UI (allowedOperations) as a first-class pattern.}
+
 A key design decision was to avoid rendering actions based purely on frontend assumptions. Instead, \texttt{allowedOperations} is queried from the backend and used to gate UI actions. This reduces invalid flows and improves usability by showing only what is meaningful in the current context.
 
-\begin{lstlisting}[language=JavaScript]
-this.canAccountOps = list.some(r =>
-  Array.isArray(r?.allowedOperations) &&
-  r.allowedOperations.includes('ADD_NEW_CONTRACT')
-);
-\end{lstlisting}
-
 \paragraph{Lazy permission loading to reduce initial cost.}
+
 Because per-row permissions can be expensive for large fleets, they are fetched only when the user opens the row actions menu. A cache prevents repeated calls and keeps interaction responsive.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Lazy loading and caching of row-level allowed operations in the Contracts page.}, label={lst:contracts-row-actions-cache}]
 onRowActionsOpen(e) {
   const id = String(e?.row?.id ?? '');
   if (this.rowOpsCache[id]) { e.rebuild(); return; }
@@ -665,9 +663,11 @@ onRowActionsOpen(e) {
 \end{lstlisting}
 
 \paragraph{Safety constraints: preventing risky flows in prepaid accounts.}
+
 For prepaid, negative balances are a practical risk for downstream operations. A simple guard (\texttt{anyNegativeBalance()}) was added to block specific actions when the account is not in a safe state, preventing avoidable failures later.
 
 \paragraph{Modal-driven confirmation for irreversible actions.}
+
 For actions that are hard to undo (terminate and unassign), modal confirmation flows were used, sometimes in multiple steps (e.g., collecting a termination reason or selecting an OBU). This reduces accidental destructive operations while keeping users in context.
 
 \subsubsection{Trips: Usage Transparency with Filterable and Traceable Records}
@@ -678,14 +678,15 @@ The Trips page provides a view over tolling usage records. The frontend goal was
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{Chapters/Figures/trips.png}
-\caption{Trips page: filterable usage records with export, links to Vehicle/OBU details, and contextual actions to retrieve supporting billing documents when available.}
+\caption[Trips page]{Trips page: filterable usage records with export, links to Vehicle/OBU details, and contextual actions to retrieve supporting billing documents when available.}
 \label{fig:portal_trips}
 \end{figure}
 
 \paragraph{Filter-first exploration and bounded time windows.}
+
 Users typically search trips by time window and/or OBU serial number. These filters were prioritised and the date range constrained to two months to keep results predictable and performance stable.
 
-\begin{lstlisting}[language=JavaScript]
+\begin{lstlisting}[language=JavaScript, caption={Trip filters configured to prioritise bounded time ranges and OBU serial number search.}, label={lst:trips-filters}]
 this.filters = [
   {
     id: 'date',
@@ -703,20 +704,15 @@ this.filters = [
 \end{lstlisting}
 
 \paragraph{Backend-driven querying from UI constraints.}
-UI filter values are translated into a backend query string (\texttt{search}) so the component remains declarative: the UI controls define constraints, and the request builder produces the minimal query needed.
 
-\begin{lstlisting}[language=JavaScript]
-let search = '';
-if (startDate && endDate) {
-  search = `event.period.start>${startDate},event.period.end<${endDate}`;
-}
-const params = { pageSize: $event.totalPages, page, obuIds: obuSerialNr, search };
-\end{lstlisting}
+UI filter values are translated into backend search parameters so that the component remains declarative: the UI controls define constraints, and the request builder produces the minimal query required by the backend.
 
 \paragraph{Cross-entity visibility without leaving the task context.}
+
 Trips are interpreted via license plate and OBU serial number. Quick access to vehicle and OBU details via modals reduces context switching during exploration~\cite{nielsen1994}.
 
 \paragraph{Traceability to financial documents through progressive disclosure.}
+
 Download actions are shown only when the backend provides explicit document references in the trip record. This avoids irrelevant actions and supports progressive disclosure~\cite{nng_progressive_disclosure}.
 
 \subsubsection{Vehicles/OBUs: High-volume asset management with responsive tables and server-driven actions}
@@ -727,21 +723,22 @@ After onboarding, fleet users frequently need to locate and act on many assets. 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/vehicles.png}
-\caption{Vehicles tab: filterable and exportable listing designed for high-volume fleet management.}
+\caption[Vehicles tab]{Vehicles tab: filterable and exportable listing designed for high-volume fleet management.}
 \label{fig:vehicles_page}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/obus.png}
-\caption{OBUs tab: status-driven management surface with row actions and bulk return capability.}
+\caption[OBUs tab]{OBUs tab: status-driven management surface with row actions and bulk return capability.}
 \label{fig:obus_page}
 \end{figure}
 
 \paragraph{A single page with tabs instead of separate screens.}
+
 Vehicles and OBUs were kept in the same route and tabs were used to reduce navigation overhead. The tab bar uses explicit ARIA roles to support accessibility and keyboard navigation~\cite{wcag21}.
 
-\begin{verbatim}
+\begin{lstlisting}[language=HTML, caption={Accessible tab bar used to switch between Vehicles and OBUs within the same page.}, label={lst:vehicles-obus-tabbar}]
 <div class="tabbar" role="tablist" aria-label="Vehicle/OBU tabs">
   <button type="button" role="tab"
     [class.is-active]="activeTab === 'vehicles'"
@@ -759,46 +756,18 @@ Vehicles and OBUs were kept in the same route and tabs were used to reduce navig
     {{ 'VEHICLES.BUTTON.OBUS' | translate }}
   </button>
 </div>
-\end{verbatim}
+\end{lstlisting}
 
 \paragraph{Representation reuse.}
+
 The implementation separated data and query logic from presentation concerns. This reduced duplication and made later enhancements, such as filters, export, columns, and interaction refinements, easier to propagate consistently across the page.
 
 \paragraph{Server-driven permissions: actions are enabled only when allowed.}
+
 Actions are server-authoritative. Allowed operations are queried and used to decide which actions are visible or enabled. To keep performance acceptable on large lists, permissions are loaded lazily when the user opens the row actions menu and then cached.
 
-\begin{lstlisting}[language=javascript]
-private obuOpsBySerial: Record<string, string[]> = {};
-private obuOpsLoadingBySerial: Record<string, boolean> = {};
-
-onObuRowActionsOpen(e: { row: any; rebuild: () => void }) {
-  const serial = (e?.row?.serialNumber ?? '').toString().trim();
-  if (!serial) return;
-
-  if (this.obuOpsBySerial[serial]) { e.rebuild(); return; }
-  if (this.obuOpsLoadingBySerial[serial]) return;
-
-  this.obuOpsLoadingBySerial[serial] = true;
-
-  const body = { identifiers: [serial], identifiersType: 'OBU' };
-  this.dvosService.getAllowedOperations(body).subscribe({
-    next: (resp: any) => {
-      const list = Array.isArray(resp) ? resp : [resp];
-      const entry = list.find(r => String(r?.identifier).trim() === serial) || {};
-      this.obuOpsBySerial[serial] = entry?.allowedOperations || [];
-      this.obuOpsLoadingBySerial[serial] = false;
-      e.rebuild();
-    },
-    error: () => {
-      this.obuOpsBySerial[serial] = [];
-      this.obuOpsLoadingBySerial[serial] = false;
-      e.rebuild();
-    }
-  });
-}
-\end{lstlisting}
-
 \paragraph{Bulk actions with pre-validation.}
+
 For OBUs, multi-selection and a bulk “Return” action were added. Before opening the return workflow, eligibility (\texttt{allowedOperations}) is validated for each selected serial number, preventing partial failures and making the workflow more predictable in fleet-scale operations~\cite{iso9241_210}.
 
 \subsubsection{Payments: transaction history, settings, and operational traceability}
@@ -809,26 +778,24 @@ After activation, users need to understand what was charged, when, and why, and 
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/payments.png}
-\caption{Payments page: configuration summary (settings/methods) and a filterable payment history list with contextual actions.}
+\caption[Payments page]{Payments page: configuration summary (settings/methods) and a filterable payment history list with contextual actions.}
 \label{fig:payments_page}
 \end{figure}
 
 \paragraph{Why a configuration card above the history list.}
+
 The configuration summary was placed first because it answers a recurring question quickly: “What model am I on (prepaid/postpaid) and how does payment happen (manual/automatic)?” For prepaid, showing the configured top-up amount reduces ambiguity because it affects account continuity. This layout supports quick scanning in operational contexts~\cite{iso9241_210}.
 
 \paragraph{High-volume list behaviour: filters, export, and reuse.}
+
 Payment history can grow quickly. The list was therefore designed to remain operationally usable through method, date, and status filters, search by payment number, pagination, and CSV export. The implementation also reused the same underlying data model and query-building approach across representations, reducing duplication and preserving consistency.
 
 \paragraph{Contextual actions that are only shown when valid.}
+
 To reduce dead ends, row actions are shown only when they are meaningful (e.g., download invoice, statement, or receipt only when references exist; view details always; dispute when available). This avoids clutter and reduces trial-and-error.
 
-\begin{lstlisting}[language=JavaScript]
-getDocumentNumber(items, 'INV')   // invoice
-getDocumentNumber(items, 'ST')    // statement
-getDocumentNumber(items, 'R', 'RECEIPT_NUMBER') // receipt
-\end{lstlisting}
-
 \paragraph{Return-from-provider consistency.}
+
 Because some payment interactions involve redirects and delayed confirmation, the Payments page supports status checks on return (via query parameters) and removes those parameters afterwards to keep the UI idempotent, avoiding repeated notifications after refresh or navigation.
 
 \subsubsection{Payments (continued): exception handling for failed refunds (Provide IBAN)}
@@ -837,28 +804,18 @@ Because some payment interactions involve redirects and delayed confirmation, th
 In addition to the standard payment history and document-related actions presented in the Payments page, the portal also supports an important exception flow: a failed refund that requires the customer to provide an IBAN so that the refund can be reprocessed. Rather than exposing this as a separate route, the flow is kept within the Payments area because it is inherently part of the payment lifecycle and is typically discovered while users are already inspecting payment records.
 
 \paragraph{Action gating: only expose the flow when it applies.}
+
 The entry point is conditional: the “Provide IBAN” action appears only for failed refunds and only if the payment has not already been reprocessed. This avoids confusing users with irrelevant actions.
 
-\begin{lstlisting}[language=javascript]
-{
-  label: 'PAYMENTS.ACTIONS.PROVIDE_IBAN',
-  command: (item: any) => this.openProvideIbanModal(item),
-  show: (item: any) => {
-    const op = item?.operationType;
-    const status = (item?.status || '').toUpperCase();
-    return op === 'REFUND' && status === 'FAILED' && !item?._refundReprocessed;
-  }
-}
-\end{lstlisting}
-
 \paragraph{Safeguards: validation + explicit consent + confirmation.}
+
 Because providing an IBAN triggers a financial action, three safeguards were implemented:
 (i) an IBAN validator with normalization and checksum verification,
 (ii) a required consent checkbox, and
 (iii) a confirmation step before sending the request.
 This reduces accidental submissions and increases user awareness in a financially sensitive operation. The modal structure keeps users in context (they do not “leave” the history list), which improves continuity for operational tasks.
 
-\begin{lstlisting}[language=javascript]
+\begin{lstlisting}[language=JavaScript, caption={IBAN validator with normalisation and checksum verification used in the refund reprocessing flow.}, label={lst:iban-validator}]
 private ibanValidator(): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     const raw = (control.value ?? '').toString().toUpperCase().replace(/\s+/g, '');
@@ -879,34 +836,61 @@ private ibanValidator(): ValidatorFn {
 \end{lstlisting}
 
 \paragraph{Accessibility and anti-double-submit.}
+
 This modal is treated as a first-class interaction: alert banner with live region, explicit labels and ARIA descriptors, and disabled/loading states to prevent repeated submissions. This improves keyboard and assistive-technology predictability and avoids duplicated backend calls~\cite{wcag21}.
 
 Overall, this exception flow illustrates the same principle applied across the portal: keep actions contextual, gate them to valid states, and design for recoverability and user control in financially sensitive operations.
+
 \section{Iteration 3: Accessibility Hardening and Design System Standardisation}
 \label{sec:impl_it3}
+
+Iteration~3 focuses on cross-cutting frontend consolidation. The discussion is centred on accessibility hardening, design-system standardisation, and the role of shared components and design tokens in reducing UI variability across the portal.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.4cm,
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners, fill=gray!10, text width=0.22\textwidth, align=center, minimum height=1cm},
+  >={Latex},
+  arrow/.style={->, thick}
+]
+\node[box] (a) {Atomic Design};
+\node[box, right=of a] (b) {Design tokens};
+\node[box, right=of b] (c) {Shared accessible components};
+\node[box, right=of c] (d) {Continuous auditing};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\caption[Iteration 3 roadmap]{Main implementation themes discussed in Iteration~3.}
+\label{fig:it3-roadmap}
+\end{figure}
 
 In Iteration~3, the frontend focus shifted from “shipping screens” to \textit{reducing variability} and \textit{stabilising quality} (usability and accessibility) as the portal expanded. The UX team joined during this phase and introduced a design system structured using the \textit{Atomic Design} model, where interfaces are built progressively (atoms $\rightarrow$ molecules $\rightarrow$ organisms $\rightarrow$ templates $\rightarrow$ pages). This was important because it allowed the frontend to be treated as a set of reusable, evolvable building blocks rather than isolated pages, which improves long-term maintainability and consistency~\cite{frost_atomic_design,centercentre_atomic_design}.
 
 \subsection{Atomic Design and its impact on frontend implementation}
 \label{sec:impl_it3_atomic}
 
-From an implementation standpoint, the codebase was aligned with the same modular reasoning: inputs, buttons, tags, tables, checkboxes and modals were implemented as shared “base” components (atoms/molecules), and portal pages became compositions of these validated pieces. This delivered two practical outcomes:
+From an implementation standpoint, the codebase was aligned with the same modular reasoning: inputs, buttons, tags, tables, checkboxes, and modals were implemented as shared “base” components (atoms/molecules), and portal pages became compositions of these validated pieces. This delivered two practical outcomes:
 \begin{itemize}
   \item \textbf{Speed with consistency:} new pages reused interaction patterns already validated (states, spacing, typography, error messaging, responsiveness), reducing rework and visual drift.
   \item \textbf{Accessibility by default:} by concentrating interaction logic and ARIA behaviour in shared components, each new usage inherited accessibility practices automatically instead of relying on page-by-page discipline.
 \end{itemize}
 
 \paragraph{Propagation effect and time optimisation.}
-One of the strongest benefits of applying Atomic Design in practice is the \textit{cascading assurance} it creates. If an atomic building block is validated (e.g., typography size, contrast, focus visibility, and accessible naming), then any molecule/organism that composes it inherits the same baseline guarantees. Concretely, once confidence exists that a “small unit” (such as a text style or an input atom) does not compromise accessibility, the likelihood of regressions across the portal decreases and development accelerates: instead of re-auditing each page, validated building blocks can be reused and attention can shift to the business flow. This is also a direct time optimisation mechanism because improvements are made once at the base layer and automatically propagated everywhere they are reused.
+
+One of the strongest benefits of applying Atomic Design in practice is the \textit{cascading assurance} it creates. If an atomic building block is validated (e.g., typography size, contrast, focus visibility, and accessible naming), then any molecule/organism that composes it inherits the same baseline guarantees. Concretely, once confidence exists that a “small unit” does not compromise accessibility, the likelihood of regressions across the portal decreases and development accelerates: instead of re-auditing each page, validated building blocks can be reused and attention can shift to the business flow.
 
 \subsection{Design tokens: SCSS variables as a stable UI and accessibility foundation}
 \label{sec:impl_it3_tokens}
 
-To make the design system “executable” in code, a central set of SCSS variables (tokens) was used for colours, typography, breakpoints, and key dimensions. The goal was to prevent ad-hoc decisions (e.g., different focus styles per page, inconsistent spacing, or uncontrolled colour variants) and create a single place to apply global changes in the future (for example, adjusting contrast, changing brand colours, or recalibrating responsive breakpoints).
+To make the design system “executable” in code, a central set of SCSS variables (tokens) was used for colours, typography, breakpoints, and key dimensions. The goal was to prevent ad-hoc decisions (e.g., different focus styles per page, inconsistent spacing, or uncontrolled colour variants) and create a single place to apply global changes in the future.
 
 A small excerpt illustrates how tokens centralise decisions:
 
-\begin{verbatim}
+\begin{lstlisting}[caption={Design tokens used to centralise colour and breakpoint definitions in the design system.}, label={lst:design-tokens}]
 $color-primary: #2B5A87;
 $color-general-background: #F8F9FA;
 $color-black-bodytext: #212529;
@@ -914,9 +898,9 @@ $color-black-bodytext: #212529;
 $breakpoint-mobile: 320px;
 $breakpoint-tablet: 743px;
 $breakpoint-desktop: 1279px;
-\end{verbatim}
+\end{lstlisting}
 
-Beyond visual consistency, this had direct accessibility impact: contrast, focus visibility, and minimum sizes stopped being page-specific decisions and became properties of the system. This also made future change safer: if a contrast adjustment is required (e.g., due to stricter compliance or brand evolution), it can be applied at token level and validated once, rather than hunted across multiple screens.
+Beyond visual consistency, this had direct accessibility impact: contrast, focus visibility, and minimum sizes stopped being page-specific decisions and became properties of the system. This also made future change safer: if a contrast adjustment is required, it can be applied at token level and validated once, rather than hunted across multiple screens.
 
 \subsection{Base components as an “enforcement layer” for accessibility}
 \label{sec:impl_it3_components_accessibility}
@@ -925,17 +909,18 @@ The key engineering decision in this iteration was to standardise core UI throug
 \begin{itemize}
   \item issues can be fixed once and improvements propagate across the portal;
   \item behaviour remains consistent across screens and across desktop/mobile;
-  \item the system is better prepared for future changes (design refresh, new compliance requirements, UI library evolution) without rewriting every page.
+  \item the system is better prepared for future changes without rewriting every page.
 \end{itemize}
 
 \paragraph{Why changes belong in the “parent component”.}
-The most important engineering consequence of this approach is that most future changes become \textit{component-level} instead of \textit{page-level}. When accessibility or UX rules change (e.g., focus styling, required-field patterns, error-message linkage, or minimum hit targets), updating the shared component once makes every screen compliant immediately. This also keeps page templates cleaner: instead of repeating ARIA wiring, IDs, labels, and focus rules in each form, pages become compositions of standardised components, improving readability and lowering maintenance cost.
 
-\subsubsection{Example: \texttt{custom-input} with label association and ARIA support}
+The most important engineering consequence of this approach is that most future changes become \textit{component-level} instead of \textit{page-level}. When accessibility or UX rules change, updating the shared component once makes every screen compliant immediately. This also keeps page templates cleaner: instead of repeating ARIA wiring, IDs, labels, and focus rules in each form, pages become compositions of standardised components, improving readability and lowering maintenance cost.
+
+\subsubsection{Example: custom-input with label association and ARIA support}
 
 In \texttt{custom-input}, the implementation enforces a consistent relationship between \texttt{label} and \texttt{input} (\texttt{for}/\texttt{id}) and supports descriptive associations for helper text and validation (\texttt{aria-describedby}). To prevent accessibility from becoming “optional”, the component also applies an \texttt{aria-label} fallback based on the translated label when a custom label is not provided.
 
-\begin{verbatim}
+\begin{lstlisting}[language=HTML, caption={Template excerpt from custom-input showing label association and ARIA support.}, label={lst:custom-input-template}]
 <label *ngIf="label" class="custom-label" [attr.for]="inputId">
   {{ label | translate }}
 </label>
@@ -945,36 +930,28 @@ In \texttt{custom-input}, the implementation enforces a consistent relationship 
   [attr.aria-describedby]="ariaDescribedby"
   [attr.aria-label]="ariaLabel || (label | translate)"
   ... />
-\end{verbatim}
+\end{lstlisting}
 
 \paragraph{Accessible naming: labels, ARIA, and visually-hidden text.}
-A recurring accessibility risk in form-heavy portals is the absence of a reliable \textit{accessible name} for controls. For screen reader users, the label association (\texttt{for}/\texttt{id}) is often the primary way to understand what an input represents. In this iteration, this was treated as non-negotiable and patterns were implemented that always preserve an accessible name, even when the visual UI cannot show extra text.
 
-When the UI design allowed it, a visible label linked to the control was used. When a visible label would add noise (for example, inside dense modals, tight consent sections, or compact list filters), visually-hidden labels or explicit \texttt{aria-label} were used so that assistive technologies still announce the field correctly, without changing the visual layout. This was particularly relevant for consent checkboxes and confirmation prompts, where the UX often prioritises compactness, but accessibility still requires the control to be unambiguously labelled~\cite{wcag21}.
+A recurring accessibility risk in form-heavy portals is the absence of a reliable \textit{accessible name} for controls. For screen reader users, the label association is often the primary way to understand what an input represents. In this iteration, this was treated as non-negotiable and patterns were implemented that always preserve an accessible name, even when the visual UI cannot show extra text.
 
-On the TypeScript side, generating an \texttt{inputId} when it is not passed reduces the risk of duplicated IDs and ensures the label/input link exists even when developers forget to define one manually:
-
-\begin{lstlisting}[language=JavaScript]
-private static _seq = 0;
-
-ngOnInit(): void {
-  this.inputId = this.inputId || `ci-${CustomInputComponent._seq++}`;
-}
-\end{lstlisting}
+When the UI design allowed it, a visible label linked to the control was used. When a visible label would add noise (for example, inside dense modals, tight consent sections, or compact list filters), visually-hidden labels or explicit \texttt{aria-label} were used so that assistive technologies still announce the field correctly, without changing the visual layout.
 
 \subsubsection{Focus visibility and readability: visible focus as a rule}
 
 Keyboard navigation and assistive usage depend heavily on visible focus. Instead of letting each page define its own focus styling, focus feedback was standardised at component level with a consistent and sufficiently visible focus ring:
 
-\begin{verbatim}
+\begin{lstlisting}[caption={Shared focus styling used to guarantee visible keyboard focus across components.}, label={lst:shared-focus-style}]
 &:focus {
   outline: none;
   box-shadow: 0 0 0 5px rgba(43, 90, 135, 0.4);
 }
-\end{verbatim}
+\end{lstlisting}
 
 \paragraph{Keyboard focus as a system rule.}
-Focus visibility was handled as an accessibility requirement, not a styling preference. Keyboard focus was standardised at the component level because the portal includes many interactive surfaces (tables, filters, modals, forms) where users may navigate without a mouse. By enforcing a consistent, high-visibility focus ring in shared components, a common regression pattern is avoided: a local CSS change removing focus cues in one page. With this approach, keyboard navigation remains predictable across the portal and any future refinement of focus behaviour is implemented once and propagated automatically~\cite{wcag21}.
+
+Focus visibility was handled as an accessibility requirement, not a styling preference. Keyboard focus was standardised at the component level because the portal includes many interactive surfaces where users may navigate without a mouse. By enforcing a consistent, high-visibility focus ring in shared components, a common regression pattern is avoided: a local CSS change removing focus cues in one page. With this approach, keyboard navigation remains predictable across the portal and any future refinement of focus behaviour is implemented once and propagated automatically~\cite{wcag21}.
 
 \subsection{Automated auditing: Silktide and WAVE as continuous validation}
 \label{sec:impl_it3_audits}
@@ -985,12 +962,36 @@ Once tokens and base components were consolidated, automated accessibility audit
   \item \textbf{WAVE (WebAIM)} for fast per-page validation and inspection of form structure and markup-level warnings.~\cite{webaim_wave}
 \end{itemize}
 
-A concrete outcome of this approach was that, after a certain stabilisation point, automated audits reported very few meaningful issues—not by chance, but because the main sources of inconsistency (contrast choices, sizes, focus behaviour, label patterns) were already standardised in the design system. In other words, accessibility improvements became structural (fixing tokens/components) rather than reactive (fixing isolated pages). This effect is consistent with Atomic Design: once the foundational tokens and atoms were corrected (contrast, sizes, focus and labels), the audit tools naturally stopped flagging repeated baseline problems, because new UI was composed from components that were already compliant by default.
+A concrete outcome of this approach was that, after a certain stabilisation point, automated audits reported very few meaningful issues—not by chance, but because the main sources of inconsistency (contrast choices, sizes, focus behaviour, label patterns) were already standardised in the design system. In other words, accessibility improvements became structural (fixing tokens/components) rather than reactive (fixing isolated pages).
 
 Finally, automated tools were treated as complementary rather than definitive: they cover a subset of accessibility concerns and do not replace manual testing with keyboard navigation and assistive technologies on critical flows.
 
 \section{Iteration 4: Responsiveness and Usability Refinement}
 \label{sec:impl_it4}
+
+Iteration~4 focuses on end-user experience refinement. The discussion is intentionally centred on the two aspects that best support the thesis objectives at this stage: the responsive strategy adopted for data-dense views and the usability improvements introduced to make the portal clearer, safer, and easier to operate in real usage contexts.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.5cm and 0.4cm,
+  every node/.style={font=\small},
+  box/.style={draw, rounded corners, fill=gray!10, text width=0.22\textwidth, align=center, minimum height=1cm},
+  >={Latex},
+  arrow/.style={->, thick}
+]
+\node[box] (a) {Dense data on mobile};
+\node[box, right=of a] (b) {Cards + details navigation};
+\node[box, right=of b] (c) {Progressive disclosure};
+\node[box, right=of c] (d) {Usability refinement};
+
+\draw[arrow] (a) -- (b);
+\draw[arrow] (b) -- (c);
+\draw[arrow] (c) -- (d);
+\end{tikzpicture}
+\caption[Iteration 4 roadmap]{Main implementation themes discussed in Iteration~4.}
+\label{fig:it4-roadmap}
+\end{figure}
 
 Although responsiveness and usability were considered from the beginning, Iteration~4 was the moment where the discussion and the final engineering effort were deliberately concentrated on the end-user experience. This served two goals: (i) avoid scattering UX decisions across earlier iterations, and (ii) reflect the point in the project where the portal already covered most core flows and the remaining work was largely about \emph{polish}, \emph{clarity}, and \emph{reliability} in real-world usage.
 
@@ -1004,11 +1005,12 @@ Rather than forcing the same table to behave on small screens, a consistent resp
 \begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/responsive.png}
-\caption{Mobile Contracts page: dense table content is represented as cards, and tapping a card navigates to a details view where full information and actions are available.}
+\caption[Mobile Contracts page]{Mobile Contracts page: dense table content is represented as cards, and tapping a card navigates to a details view where full information and actions are available.}
 \label{fig:it4_contracts_responsive}
 \end{figure}
 
 \paragraph{Why “cards + details page” instead of “responsive columns”.}
+
 This approach was chosen because it scales better:
 \begin{itemize}
   \item \textbf{Preserves scanability:} mobile users still see status and key identifiers without dealing with column compression.
@@ -1017,9 +1019,10 @@ This approach was chosen because it scales better:
 \end{itemize}
 
 \paragraph{Implementation pattern: reusable card component + page-provided templates.}
+
 To avoid rewriting card logic for every list, a reusable card component was introduced that accepts a template (for page-specific content) and a router configuration (to navigate to details). The card can also optionally support selection (e.g., bulk operations) and uses a stop-propagation strategy to avoid accidental navigation when interacting with checkboxes.
 
-\begin{verbatim}
+\begin{lstlisting}[language=HTML, caption={Reusable mobile card structure used to replace dense table rows on smaller screens.}, label={lst:responsive-card-structure}]
 <div class="custom-card mb-24" (click)="goToDetails()" *ngIf="template">
   <div *ngIf="selection" class="col-2">
     <app-custom-checkbox stopPropagation ...></app-custom-checkbox>
@@ -1035,22 +1038,11 @@ To avoid rewriting card logic for every list, a reusable card component was intr
     </app-custom-button>
   </div>
 </div>
-\end{verbatim}
-
-\begin{lstlisting}[language=JavaScript]
-goToDetails() {
-  const routerLink = this.routerConfig?.link;
-  const param = this.routerConfig?.param;
-
-  this.router.navigate(
-    [routerLink],
-    { queryParams: { [param]: this.item[param] } }
-  );
-}
 \end{lstlisting}
 
 \paragraph{Why this is maintainable for future changes.}
-This pattern is intentionally future-proof: if the UX team refines the mobile card layout, iconography, or interaction rules, most changes happen in one shared place (card wrapper / responsive list), while each page remains responsible only for its small template. In practice, this is how Iteration~4 kept the codebase clean while touching a large portion of the portal.
+
+This pattern was designed to support future changes: if the UX team refines the mobile card layout, iconography, or interaction rules, most changes happen in one shared place (card wrapper / responsive list), while each page remains responsible only for its small template. In practice, this is how Iteration~4 kept the codebase clean while touching a large portion of the portal.
 
 \subsection{Usability: reducing cognitive load for non-technical users in complex operational flows}
 \label{sec:impl_it4_usability}
@@ -1058,12 +1050,15 @@ This pattern is intentionally future-proof: if the UX team refines the mobile ca
 From early feedback and domain context, it was clear that a significant portion of the target users would not be highly technical. At the same time, the portal exposes many flows (contracts, assets, payments, billing documents, support) and requires users to interpret operational states (pending, failed, active, suspended) correctly. In Iteration~4, usability was treated as a frontend engineering concern: \textbf{make the correct next step obvious}, \textbf{prevent avoidable mistakes}, and \textbf{keep interaction predictable}.
 
 \paragraph{Microcopy as part of the UI contract.}
+
 Across several pages, titles with short subtitles, contextual labels, and explanatory text were used to reduce ambiguity. This is especially important in operational and financially sensitive contexts, where users should not need to infer meaning from internal terminology. The goal is to support recognition rather than recall~\cite{nielsen1994,iso9241_210}.
 
 \paragraph{Explicit consequences and safe confirmation for high-impact actions.}
+
 Many actions in the portal can be costly to undo (e.g., terminating a contract, unassigning an OBU, paying an invoice, reprocessing a refund). Rather than relying on “Are you sure?” patterns everywhere, confirmation was applied selectively where it reduces risk and user anxiety. This also creates a clear moment for communicating consequences and requirements, supporting error prevention~\cite{nielsen1994}.
 
 \paragraph{Progressive disclosure to avoid overwhelming the user.}
+
 Because lists can be large, rendering too many controls inside each row/card was avoided. Instead, the portal consistently used:
 \begin{itemize}
   \item \textbf{status tags} (fast visual recognition of state);
@@ -1074,6 +1069,7 @@ Because lists can be large, rendering too many controls inside each row/card was
 This reduces visual noise and helps users focus on what is actionable at that moment~\cite{nng_progressive_disclosure}.
 
 \paragraph{Helping users “stay on track” with guidance and recovery.}
+
 Several UX choices were designed to reduce frustration when something goes wrong:
 \begin{itemize}
   \item \textbf{clear validation messages and inline hints} in forms to reduce trial-and-error;
@@ -1082,6 +1078,7 @@ Several UX choices were designed to reduce frustration when something goes wrong
 \end{itemize}
 
 \paragraph{Usability improvements enabled by standardisation.}
+
 A practical outcome of the earlier design-system work (tokens + shared components) is that usability refinements in Iteration~4 did not require rewriting each page. Adjustments such as spacing, typography, button variants, hit-target consistency, status tag styling, and focus behaviour were largely applied at the component level and therefore propagated consistently across the portal. This reduced rework and helped ensure the same interaction principles are applied regardless of the feature area.
 
 Overall, Iteration~4 consolidated the portal’s UX maturity by addressing the two factors that most strongly influence real adoption in operational customer portals: \textbf{mobile-friendly access to dense data}, and \textbf{clear guidance for users navigating many states and flows}. The result is a UI that remains scalable as the portal grows: new pages can follow the same responsive and usability patterns without reinventing interaction design each time.
