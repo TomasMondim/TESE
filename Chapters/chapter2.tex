@@ -14,15 +14,49 @@ Overall, the goal of this chapter is to show that the implementation described l
 
 Large-scale self-service portals typically concentrate multiple operational workflows into a single digital interface, requiring users to alternate between administrative, operational, and financial tasks. In the case of tolling portals, this includes actions such as account and contract administration, vehicle and \gls{obu} lifecycle operations, billing consultation, payment handling, and access to support-related functions. From a human-centred design perspective, systems of this kind must align interface structure with user goals and support effectiveness, efficiency, and satisfaction under real usage conditions~\cite{iso9241_210}. At the same time, accessibility must be considered a first-class quality attribute, since users may interact through different devices, contexts, and assistive technologies; consequently, standards such as \gls{wcag} provide an essential baseline for implementation decisions~\cite{wcag21,wcag22}. Cognitive Load Theory also offers a relevant theoretical lens, since multi-step tasks and high information density can significantly increase mental effort and error likelihood when not carefully structured~\cite{sweller1988}.
 
-Within the industrial context of this dissertation, the portal was not developed in complete isolation from earlier solutions. A-to-Be has previously delivered tolling-related customer-facing products, including the Chicago Skyway toll payment portal~\cite{skyway_site} and the MoveBeyond suite, presented as an integrated platform for operational and commercial tolling capabilities~\cite{movebeyond_site}. In the present project, reuse was approached primarily as \emph{architectural and interaction reuse} rather than replication of full subsystems. In practice, this means reusing already validated patterns such as authentication and session conventions, service-integration strategies, error-handling behaviours, and recurring interaction models, while adapting them to the portal’s own design system, functional scope, and user experience requirements.
+Within the industrial context of this dissertation, the portal was not developed in complete isolation from earlier solutions. A-to-Be has previously delivered tolling-related customer-facing products, including a toll payment portal developed for a client in the United States, whose identity is kept private for confidentiality reasons, as well as the MoveBeyond suite, presented as an integrated platform for operational and commercial tolling capabilities~\cite{movebeyond_site}. In the present project, reuse was approached primarily as \emph{architectural and interaction reuse} rather than replication of full subsystems. In practice, this means reusing already validated patterns such as authentication and session conventions, service-integration strategies, error-handling behaviours, and recurring interaction models, while adapting them to the portal’s own design system, functional scope, and user experience requirements.
 
 This strategy is relevant from a software engineering perspective because it reduces delivery risk and helps preserve consistency across modules without preventing evolution. Reuse of validated structures also supports maintainability, since common conventions can be improved centrally and then propagated across the system. In this sense, reuse acts not only as a delivery accelerator, but also as a mechanism for controlling variability in a growing frontend codebase.
 
-To situate the project within the broader tolling and mobility landscape, publicly available tolling portals were also reviewed as an observational reference, including E-ZPass New York~\cite{ezpassny}, Toll Collect Germany~\cite{tollcollect}, and Telepass~\cite{telepass_site}. The purpose was not to carry out a formal benchmark or to produce generalisable claims of superiority, but rather to identify recurring functional areas, common interaction structures, and practical design characteristics relevant to the present project. Across these portals, recurring areas such as account access, vehicle or device management, trip or toll consultation, billing visibility, and payment-related actions could be observed, even when presented through different terminology or interaction styles.
+To situate the project within the broader tolling and mobility landscape, publicly available customer-facing tolling interfaces were also reviewed as an observational reference, including E-ZPass New York~\cite{ezpassny}, Toll Collect Germany~\cite{tollcollect}, and Telepass~\cite{telepass_site}. Since parts of these self-service experiences are accessible only to registered users, the observation was not limited to public landing pages alone. It also considered official support pages, explanatory materials, and publicly available demonstration content whenever these helped reveal how the frontend experience is structured without requiring account creation. The purpose was not to analyse business models or to carry out a formal benchmark, but rather to examine how information, actions, and navigation are exposed in real customer-facing interfaces within the tolling domain.
+\begin{figure}[H]
+\centering
+
+\begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Chapters/Figures/ezpass-observational.jpeg}
+
+    \vspace{0.4em}
+    \small\textbf{(a)} E-ZPass New York: grouped account-management and payment-related self-service actions.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Chapters/Figures/telepass-reserved-area.png}
+
+    \vspace{0.4em}
+    \small\textbf{(b)} Telepass: Reserved Area exposing contract, activity, invoices, and customer update actions.
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.31\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{Chapters/Figures/tollcollect-observational.png}
+
+    \vspace{0.4em}
+    \small\textbf{(c)} Toll Collect: customer portal navigation structured around operational information areas.
+\end{minipage}
+
+\caption[Examples of observed frontend structures in tolling platforms]{Examples of customer-facing tolling interfaces and official materials used as observational references. The images are used here not to compare products commercially, but to illustrate how operational information and self-service actions are grouped and exposed in real frontend environments.}
+\label{fig:reference-platforms}
+\end{figure}
+
+Figure~\ref{fig:reference-platforms} illustrates examples of the public materials used in this observational review. Although the examples differ in format and level of detail, they reveal recurring frontend patterns. Information is typically grouped into stable operational areas such as account data, vehicles or devices, billing or settlement, and support-related access points. Actions are also exposed through recognisable self-service entry points rather than through low-level technical structures. This is relevant from a frontend perspective because it suggests that usability in tolling portals depends not only on which functions are available, but also on how clearly those functions are surfaced, grouped, and made discoverable in the interface.
 
 These observations were interpreted through established usability and human-centred design principles. Heuristic evaluation provides a useful framework for identifying risks related to visibility of system state, feedback, consistency, and error prevention~\cite{nielsen1994,nielsenmolich1990}. Research on progressive disclosure further supports the idea that complexity should be revealed gradually so that users can remain oriented while still accessing detailed controls when needed~\cite{springerwhittaker2020}. In addition, evidence on task switching reinforces the importance of clear state cues and recoverable flows in contexts where users may be interrupted and forced to re-orient themselves repeatedly~\cite{monsell2003}.
 
-Overall, the combination of normative foundations in human-centred design and accessibility~\cite{iso9241_210,wcag21,wcag22}, reuse of previously validated assets in the same industrial ecosystem~\cite{skyway_site,movebeyond_site}, and observational review of existing portals~\cite{ezpassny,tollcollect,telepass_site} supports the direction taken in this dissertation: to engineer reusable frontend patterns capable of addressing usability, accessibility, and maintainability concerns systematically in complex self-service workflows.
+For this dissertation, the value of these observations lies in showing that customer-facing tolling portals tend to organise information around operational goals and visible interaction entry points rather than around backend entities alone. In practical terms, this supports frontend decisions such as structuring navigation around user-facing domains, separating dense list views from action-specific detail views, and using clear information grouping to reduce search effort and improve orientation in complex workflows.
+
+Overall, the combination of normative foundations in human-centred design and accessibility~\cite{iso9241_210,wcag21,wcag22}, reuse of previously validated assets in the same industrial ecosystem~\cite{skyway_site,movebeyond_site}, and observational review of existing customer-facing interfaces and official materials~\cite{ezpassny,tollcollect,telepass_site} supports the direction taken in this dissertation: to engineer reusable frontend patterns capable of addressing usability, accessibility, and maintainability concerns systematically in complex self-service workflows.
 
 \section{Framework Selection: Angular in an Enterprise-Scale Context}
 \label{sec:related_angular}
@@ -67,9 +101,9 @@ Grounded in these results, data-heavy operational views are better supported whe
 \subsection{Observational Review of Existing Portals}
 \label{sec:related_benchmark}
 
-To complement the literature, publicly available tolling portals were reviewed as an observational reference. This review included platforms such as E-ZPass New York~\cite{ezpassny}, Toll Collect Germany~\cite{tollcollect}, and Telepass~\cite{telepass_site}. The purpose was not to carry out a formal benchmark or to produce generalisable claims of superiority, but rather to identify recurring interaction patterns, possible usability risks, and common ways of organising similar functional domains.
+To complement the literature, publicly available customer-facing tolling interfaces were reviewed as an observational reference. This review included platforms such as E-ZPass New York~\cite{ezpassny}, Toll Collect Germany~\cite{tollcollect}, and Telepass~\cite{telepass_site}, together with official support or explanatory materials whenever these helped reveal the structure of the frontend experience without requiring account creation. The purpose was not to carry out a formal benchmark or to produce generalisable claims of superiority, but rather to identify recurring interaction patterns, possible usability risks, and common ways of organising similar functional domains.
 
-The reviewed portals were considered comparatively in terms of aspects relevant to this dissertation, such as organisation of functional areas, visibility of system state, discoverability of actions, and handling of information-dense workflows. In this sense, the review served as a practical design input rather than as formal evaluative evidence.
+The reviewed interfaces were considered comparatively in terms of aspects relevant to this dissertation, such as organisation of functional areas, visibility of system state, discoverability of actions, and handling of information-dense workflows. In this sense, the review served as a practical design input rather than as formal evaluative evidence.
 
 This position is aligned with evaluation guidance in information visualisation, which stresses the importance of matching evaluation methods to the stage and purpose of design work and of being explicit about the limits of observational analysis~\cite{lam2012infovis,munzner2009nested}. In this dissertation, the review therefore played a supportive role: it helped situate the project within a broader design space and informed implementation hypotheses, but it did not replace literature-backed rationale or later validation.
 

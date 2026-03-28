@@ -132,7 +132,7 @@ At an architectural level, this console acts as a \emph{control plane} where the
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Chapters/Figures/wso2geral.png}
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Chapters/Figures/wso2geral.png}
 \caption[WSO2 Identity Server Management Console overview]{WSO2 Identity Server Management Console overview used during Iteration~1 to configure the identity layer for the portal.}
 \label{fig:wso2_console_overview}
 \end{figure}
@@ -151,7 +151,7 @@ In practice, the Iteration~1 setup focused on a small set of console areas that 
 
 \begin{figure}[H]
 \centering
-\includegraphics[height=0.45\textheight]{Chapters/Figures/wso2tabela.png}
+\includegraphics[height=0.38\textheight]{Chapters/Figures/wso2tabela.png}
 \caption[WSO2 Management Console navigation areas]{Management Console navigation areas used during the initial setup, including Service Providers, Claims, and User/Role management.}
 \label{fig:wso2_console_menu}
 \end{figure}
@@ -180,7 +180,7 @@ Because the portal must initialise user context immediately after authentication
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Chapters/Figures/claims.png}
+\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Chapters/Figures/claims.png}
 \caption[Service provider claim configuration]{Claim configuration for the Service Provider, selecting the identity attributes included in issued tokens.}
 \label{fig:wso2_claims_config}
 \end{figure}
@@ -223,7 +223,7 @@ The user-facing language selector was introduced in the customised authenticatio
 
 \begin{figure}[H]
 \centering
-\includegraphics[height=0.38\textheight]{Chapters/Figures/linguagem.png}
+\includegraphics[height=0.32\textheight]{Chapters/Figures/linguagem.png}
 \caption[Language selection in the authentication UI]{Language selection in the customised authentication UI, aligned with the portal experience and used to initialise preferredLanguage.}
 \label{fig:wso2_language_ui}
 \end{figure}
@@ -242,7 +242,7 @@ Beyond integration correctness, the onboarding baseline also required configurin
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Chapters/Figures/passwordpolicies.png}
+\includegraphics[width=0.90\textwidth,height=0.36\textheight,keepaspectratio]{Chapters/Figures/passwordpolicies.png}
 \caption[WSO2 password policy configuration]{Password policy configuration in WSO2 IS used to enforce baseline password constraints for onboarding accounts.}
 \label{fig:wso2_password_policies}
 \end{figure}
@@ -253,7 +253,7 @@ Additionally, account protection controls were configured for login-attempt secu
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Chapters/Figures/seguranca.png}
+\includegraphics[width=0.90\textwidth,height=0.36\textheight,keepaspectratio]{Chapters/Figures/seguranca.png}
 \caption[WSO2 login attempts and account lock configuration]{Login attempts and account lock configuration in WSO2 IS, used as part of the Iteration~1 security baseline.}
 \label{fig:wso2_lockout}
 \end{figure}
@@ -298,7 +298,7 @@ Figure~\ref{fig:wso2_emails_dropdown} shows the set of email templates available
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{Chapters/Figures/emails1.png}
+\includegraphics[width=\textwidth,height=0.36\textheight,keepaspectratio]{Chapters/Figures/emails1.png}
 \caption[WSO2 email template editing surface]{Email template editing surface in WSO2 IS, used to align lifecycle communications with portal branding and layout conventions.}
 \label{fig:wso2_email_html}
 \end{figure}
@@ -329,7 +329,7 @@ The Customer Info step establishes the account identity and communication baseli
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/customerinfo.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/customerinfo.png}
 \caption[Customer Info step]{Customer Info step: baseline collection of account, contact, and address attributes with consistent form structure and validation patterns.}
 \label{fig:it1_customerinfo}
 \end{figure}
@@ -341,7 +341,7 @@ The Vehicle Info step collects vehicle data required for service activation and 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/vehicleinfo.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/vehicleinfo.png}
 \caption[Vehicle Info step]{Vehicle Info step: vehicle identification and OBU delivery configuration, structured to support later extension (e.g., multiple vehicles and delivery options).}
 \label{fig:it1_vehicleinfo}
 \end{figure}
@@ -373,7 +373,7 @@ This step introduces the business model decision point (postpaid vs prepaid) and
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/tollingmethod.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/tollingmethod.png}
 \caption[Tolling Method step]{Tolling Method step: prepaid vs postpaid choice and prepaid initial configuration (deposit/top-up parameters).}
 \label{fig:it1_tollingmethod}
 \end{figure}
@@ -414,7 +414,7 @@ Given the number of steps in the onboarding flow, the Summary screen was deliber
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/summary.png}
+\includegraphics[width=\textwidth,height=0.58\textheight,keepaspectratio]{Chapters/Figures/summary.png}
 \caption[Summary step]{Summary step: consolidated review of onboarding data with edit affordances to reduce errors before confirmation and payment.}
 \label{fig:it1_summary}
 \end{figure}
@@ -426,14 +426,14 @@ In prepaid onboarding, the payment phase is a prerequisite for service activatio
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/depositpayment.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/depositpayment.png}
 \caption[Prepaid deposit payment step]{Prepaid payment step (deposit): baseline payment method selection surface and presentation of deposit requirements.}
 \label{fig:it1_depositpayment}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/topuppayment.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/topuppayment.png}
 \caption[Prepaid top-up payment step]{Prepaid payment step (top-up): baseline method selection and payment initiation structure for the initial balance top-up.}
 \label{fig:it1_topuppayment}
 \end{figure}
@@ -547,7 +547,7 @@ After authentication, the Dashboard was designed as the portal’s primary landi
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{Chapters/Figures/dashboard.png}
+\includegraphics[width=\textwidth,height=0.50\textheight,keepaspectratio]{Chapters/Figures/dashboard.png}
 \caption[Authenticated dashboard]{Authenticated dashboard: quick actions, contracts/vehicles counts, operational lists (balances/invoices, bulk upload), and support entry points.}
 \label{fig:portal_dashboard}
 \end{figure}
@@ -583,14 +583,14 @@ After onboarding, billing becomes a recurring user journey: locating a document,
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/statements.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/statements.png}
 \caption[Statements view]{Statements view (prepaid): document list with date filtering and download/dispute actions.}
 \label{fig:it2_statements}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/invoices.png}
+\includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{Chapters/Figures/invoices.png}
 \caption[Invoices view]{Invoices view (postpaid): document list including payment status and pay/download/dispute actions.}
 \label{fig:it2_invoices}
 \end{figure}
@@ -630,7 +630,7 @@ The Contracts page is the operational hub where fleet users review subscriptions
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{Chapters/Figures/contracts.png}
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{Chapters/Figures/contracts.png}
 \caption[Contracts page]{Contracts page: contract list with filters/export, quick actions, and contextual row actions (e.g., top-up, assign/unassign OBU, terminate).}
 \label{fig:it2_contracts}
 \end{figure}
@@ -677,7 +677,7 @@ The Trips page provides a view over tolling usage records. The frontend goal was
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.60\textheight,keepaspectratio]{Chapters/Figures/trips.png}
+\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{Chapters/Figures/trips.png}
 \caption[Trips page]{Trips page: filterable usage records with export, links to Vehicle/OBU details, and contextual actions to retrieve supporting billing documents when available.}
 \label{fig:portal_trips}
 \end{figure}
@@ -722,14 +722,14 @@ After onboarding, fleet users frequently need to locate and act on many assets. 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/vehicles.png}
+\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/vehicles.png}
 \caption[Vehicles tab]{Vehicles tab: filterable and exportable listing designed for high-volume fleet management.}
 \label{fig:vehicles_page}
 \end{figure}
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/obus.png}
+\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/obus.png}
 \caption[OBUs tab]{OBUs tab: status-driven management surface with row actions and bulk return capability.}
 \label{fig:obus_page}
 \end{figure}
@@ -777,7 +777,7 @@ After activation, users need to understand what was charged, when, and why, and 
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/payments.png}
+\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/payments.png}
 \caption[Payments page]{Payments page: configuration summary (settings/methods) and a filterable payment history list with contextual actions.}
 \label{fig:payments_page}
 \end{figure}
@@ -1004,7 +1004,7 @@ Rather than forcing the same table to behave on small screens, a consistent resp
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{Chapters/Figures/responsive.png}
+\includegraphics[width=\textwidth,height=0.55\textheight,keepaspectratio]{Chapters/Figures/responsive.png}
 \caption[Mobile Contracts page]{Mobile Contracts page: dense table content is represented as cards, and tapping a card navigates to a details view where full information and actions are available.}
 \label{fig:it4_contracts_responsive}
 \end{figure}
