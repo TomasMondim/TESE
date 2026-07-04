@@ -44,8 +44,8 @@
 %    the right name for your Department from the given list
 %    otherwise fill the entries below
 %-------------------------------------------------------------------
-\ntdepartment*(pt){Departamento de\\Nome do Departamento}
-\ntdepartment*(en){Department of\\Name of the Department}
+\ntdepartment(pt){Departamento de\\Informática}
+\ntdepartment(en){Department of\\Computer Science}
 
 
 
@@ -112,12 +112,8 @@
 
 %-------------------------------------------------------------------
 % SUBMISSION/EXAM DATE
-% SYNTAX: \ntdate(submission){year-month-day}       \ntdate(exam){year-month-day}
-%         If <month> is a number, it will be converted to the month
-%                   name in the cover language.
 %-------------------------------------------------------------------
-%Replay with your submission and exam dates in format YYYY-MM-DD
-% \ntdate(submission){year-month-day}
+\ntdate(submission){2026-03-31}
 % \ntdate(exam){year-month-day}
 
 
@@ -137,22 +133,9 @@
 
 %-------------------------------------------------------------------
 % COMMITTEE MEMBERS
-% SYNTAX: \ntaddperson{committee}(role,gender){Name, Position, School}
-%         For [role] use: [c] for committee chair
-%                         [r] for rapporteurs
-%                         [a] for advisers
-%                         [ca] for co-advisers
-%                         [m] for remaining members
-%                         [g] for guests
-%         For [gender] use: [f] for female
-%                           [m] for male
-%         You may use "\\" to force line breaks
 %-------------------------------------------------------------------
-\ntaddperson{committee}(c,m){Name of the committee chairperson, Full Professor, FCT-NOVA}
-\ntaddperson{committee}(r,m){Name of a rapporteur, Associate Professor, Another University}
-% \ntaddperson{committee}(r,m){Name of another rapporteur, Assistant Professor, Another University}
-% \ntaddperson{committee}(a,m){Name of the adviser present in defense, Associate Professor, Some University}
-% \ntaddperson{committee}(ca,m){Name of the co-adviser present in defense, Associate Professor, Some University}
-\ntaddperson{committee}(m,f){Another member of the committee, Full Professor, Another University}
-\ntaddperson{committee}(m,f){Yet another member of the committee, Assistant Professor, Another University}
-% \ntaddperson{committee}(g,m){Guest member of the committee, Position, University}
+\ntaddperson{committee}(c,f){Teresa Isabel Lopes Romão, Associate Professor, NOVA School of Science and Technology}
+
+\ntaddperson{committee}(r,m){João Ricardo Viegas da Costa Seco, Associate Professor, NOVA School of Science and Technology}
+
+\ntaddperson{committee}(a,m){Ricardo Jorge Gonçalves Ribeiro, Managing Software Engineer, Capgemini}
